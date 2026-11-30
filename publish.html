@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Article &amp; News Studio — The Strategic Desk</title>
+
+  <!-- SEO & Open Graph Meta Tags -->
+  <meta name="description" content="Publish new geopolitical, economic, defence, and diplomatic articles or news briefings directly to The Strategic Desk.">
+  <meta name="keywords" content="publish article, add news, editorial studio, The Strategic Desk">
+  <meta name="author" content="The Strategic Desk">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:site_name" content="The Strategic Desk">
+  <meta property="og:title" content="Add Article &amp; News Studio — The Strategic Desk">
+  <meta property="og:description" content="Create, edit, and manage articles and news dispatches locally in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="publish.html">
+  <meta property="og:image" content="https://picsum.photos/seed/meridian-rail/1200/675">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-[#1F2937] antialiased flex flex-col min-h-screen">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-[#12213A] text-gray-200 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <time id="current-date" class="font-medium tracking-wide text-gray-200">Monday, 30 November 2026</time>
+        <span class="hidden sm:inline text-white/30" aria-hidden="true">|</span>
+        <span class="hidden sm:inline text-gray-300">Editorial Publishing Studio</span>
+      </div>
+
+      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+        <div class="relative js-search-wrapper flex-1 sm:flex-initial sm:w-60">
+          <label for="publish-search" class="sr-only">Search articles by title or category</label>
+          <input
+            id="publish-search"
+            type="search"
+            placeholder="Search title or topic..."
+            autocomplete="off"
+            class="js-site-search w-full bg-[#0B1526] border border-white/20 rounded-md px-3 py-1.5 text-xs text-white placeholder-gray-400 focus:border-[#B63A3A]"
+          >
+          <div
+            class="js-search-results search-results-panel hidden absolute right-0 mt-1 w-80 max-w-[90vw] bg-white border border-[#DCE4EC] shadow-lg rounded-lg z-50 text-left"
+            role="region"
+            aria-label="Search results"
+          ></div>
+        </div>
+
+        <a
+          href="publish.html"
+          aria-current="page"
+          class="border border-white/40 bg-white/15 text-white font-semibold px-3 py-1.5 rounded-md whitespace-nowrap"
+        >
+          + Add News
+        </a>
+        <a
+          href="index.html#subscribe-banner"
+          class="bg-[#B63A3A] hover:bg-[#992D2D] text-white font-semibold px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap"
+        >
+          Subscribe
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-[#DCE4EC] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <a href="index.html" class="inline-flex flex-col">
+          <span class="font-serif-editorial text-2xl sm:text-[1.75rem] font-bold tracking-tight text-[#12213A]">
+            THE STRATEGIC DESK
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-[#4B5563] font-semibold">
+            Global Affairs &middot; Markets &middot; Security
+          </span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center p-2 rounded-md border border-[#DCE4EC] text-[#12213A] hover:bg-[#EEF2F5]"
+          aria-controls="mobile-menu-panel"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-semibold">
+          <a href="index.html" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Home</a>
+          <a href="category.html?cat=geopolitics" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Geopolitics</a>
+          <a href="category.html?cat=economics" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Economics</a>
+          <a href="category.html?cat=defence" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Defence &amp; Security</a>
+          <a href="category.html?cat=diplomacy" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Diplomacy &amp; Foreign Policy</a>
+          <a href="team.html" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Our Team</a>
+          <a href="about.html" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">About Us</a>
+        </nav>
+      </div>
+
+      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-[#DCE4EC] py-3 space-y-1 text-sm">
+        <a href="index.html" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Home</a>
+        <a href="category.html?cat=geopolitics" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Geopolitics</a>
+        <a href="category.html?cat=economics" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Economics</a>
+        <a href="category.html?cat=defence" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Defence &amp; Security</a>
+        <a href="category.html?cat=diplomacy" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Diplomacy &amp; Foreign Policy</a>
+        <a href="team.html" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Our Team</a>
+        <a href="about.html" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">About Us</a>
+        <a href="publish.html" aria-current="page" class="block py-2 px-3 bg-[#B63A3A] font-semibold text-white rounded-md">+ Add Article / News</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <!-- Intro Banner -->
+    <section class="bg-[#EEF2F5] border-b border-[#D5DEE6] py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-[#B63A3A] mb-2">Newsroom Studio</p>
+        <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#12213A] mb-2">
+          Add Articles &amp; News Briefings
+        </h1>
+        <p class="text-base text-[#4B5563] max-w-3xl leading-relaxed">
+          Publish new stories directly into the live demo site. Articles are saved locally in your browser (<code>localStorage</code>) and immediately appear on the homepage, topic sections, archive filters, and live search.
+        </p>
+      </div>
+    </section>
+
+    <!-- Studio Form + Saved Dispatches Manager -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Publish Form -->
+        <div class="lg:col-span-7 bg-[#EEF2F5] border border-[#D5DEE6] editorial-rule-top p-6 sm:p-8 rounded-sm">
+          <h2 id="pub-form-heading" class="font-serif-editorial text-2xl font-bold text-[#12213A] mb-6">
+            Publish New Article or News Briefing
+          </h2>
+
+          <form id="publish-article-form" class="space-y-5" novalidate>
+            <div>
+              <label for="pub-title" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1.5">
+                Headline <span class="text-[#B63A3A]">*</span>
+              </label>
+              <input
+                id="pub-title"
+                type="text"
+                required
+                placeholder="e.g., Northern Strait Customs Pact Cuts Bulk Freight Delays"
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D5DEE6] rounded-sm"
+              >
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="pub-category" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1.5">
+                  Topic / Desk <span class="text-[#B63A3A]">*</span>
+                </label>
+                <select id="pub-category" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D5DEE6] rounded-sm">
+                  <option value="geopolitics">Geopolitics</option>
+                  <option value="economics">Economics</option>
+                  <option value="defence">Defence &amp; Security</option>
+                  <option value="diplomacy">Diplomacy &amp; Foreign Policy</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="pub-author" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1.5">
+                  Author
+                </label>
+                <select id="pub-author" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D5DEE6] rounded-sm"></select>
+              </div>
+            </div>
+
+            <!-- Custom Guest Author Fields -->
+            <div id="pub-custom-author-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-4 border border-[#D5DEE6] rounded-sm">
+              <div>
+                <label for="pub-custom-author-name" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1">
+                  Contributor Name <span class="text-[#B63A3A]">*</span>
+                </label>
+                <input id="pub-custom-author-name" type="text" placeholder="e.g., Elena Rostova" class="w-full px-3 py-2 text-sm bg-white border border-[#D5DEE6] rounded-sm">
+              </div>
+              <div>
+                <label for="pub-custom-author-role" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1">
+                  Title / Role
+                </label>
+                <input id="pub-custom-author-role" type="text" placeholder="e.g., Guest Trade Analyst" class="w-full px-3 py-2 text-sm bg-white border border-[#D5DEE6] rounded-sm">
+              </div>
+            </div>
+
+            <div>
+              <label for="pub-standfirst" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1.5">
+                Standfirst (Lead Deck) <span class="text-[#B63A3A]">*</span>
+              </label>
+              <textarea
+                id="pub-standfirst"
+                rows="2"
+                required
+                placeholder="Two-sentence summary shown below the headline on the article and hero card..."
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D5DEE6] rounded-sm"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="pub-summary" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1.5">
+                Short Card Summary (Optional)
+              </label>
+              <input
+                id="pub-summary"
+                type="text"
+                placeholder="Brief one-sentence summary for homepage cards (defaults to standfirst)"
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D5DEE6] rounded-sm"
+              >
+            </div>
+
+            <!-- Cover Image URL or Local Upload -->
+            <div class="bg-white p-4 border border-[#D5DEE6] rounded-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="pub-image" class="block text-xs font-bold uppercase tracking-wider text-[#12213A]">
+                  Cover Image URL (Optional)
+                </label>
+                <button
+                  id="pub-random-img-btn"
+                  type="button"
+                  class="text-xs font-semibold text-[#B63A3A] hover:underline"
+                >
+                  Generate Placeholder Photo
+                </button>
+              </div>
+              <input
+                id="pub-image"
+                type="url"
+                placeholder="https://picsum.photos/seed/example/1200/675 (auto-generated if blank)"
+                class="w-full px-3 py-2 text-sm bg-white border border-[#D5DEE6] rounded-sm"
+              >
+              <div class="flex flex-wrap items-center gap-3 text-xs text-gray-600">
+                <label for="pub-image-file" class="font-semibold text-[#12213A]">Or upload local image:</label>
+                <input id="pub-image-file" type="file" accept="image/*" class="text-xs">
+              </div>
+              <div>
+                <label for="pub-image-caption" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1">
+                  Image Caption (Optional)
+                </label>
+                <input
+                  id="pub-image-caption"
+                  type="text"
+                  placeholder="Photograph description and credit..."
+                  class="w-full px-3 py-2 text-sm bg-white border border-[#D5DEE6] rounded-sm"
+                >
+              </div>
+            </div>
+
+            <div>
+              <label for="pub-pull-quote" class="block text-xs font-bold uppercase tracking-wider text-[#12213A] mb-1.5">
+                Featured Pull Quote (Optional)
+              </label>
+              <input
+                id="pub-pull-quote"
+                type="text"
+                placeholder="Notable quote highlighted inside the article body..."
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D5DEE6] rounded-sm"
+              >
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                <label for="pub-body" class="block text-xs font-bold uppercase tracking-wider text-[#12213A]">
+                  Article Body <span class="text-[#B63A3A]">*</span>
+                </label>
+                <span class="text-[11px] text-gray-500">
+                  Tip: Use <code>## Subheading</code>, <code>&gt; Quote</code>, and <code>- Bullet</code>
+                </span>
+              </div>
+              <textarea
+                id="pub-body"
+                rows="8"
+                required
+                placeholder="Write paragraphs separated by blank lines.
+
+## Regional Implications
+Add subheadings with ## and bullet points with - to structure your briefing."
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D5DEE6] rounded-sm leading-relaxed"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-6 pt-1">
+              <label class="inline-flex items-center gap-2 text-sm text-[#12213A] font-medium cursor-pointer">
+                <input id="pub-featured" type="checkbox" class="w-4 h-4 accent-[#B63A3A]">
+                Feature as Homepage Hero Story
+              </label>
+              <label class="inline-flex items-center gap-2 text-sm text-[#12213A] font-medium cursor-pointer">
+                <input id="pub-editors-pick" type="checkbox" class="w-4 h-4 accent-[#B63A3A]">
+                Mark as Editor&rsquo;s Pick
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                id="pub-submit-btn"
+                type="submit"
+                class="bg-[#B63A3A] hover:bg-[#992D2D] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+              >
+                Publish Article
+              </button>
+              <button
+                id="pub-cancel-edit-btn"
+                type="button"
+                class="hidden bg-white border border-[#D5DEE6] hover:bg-gray-100 text-[#12213A] text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              >
+                Cancel Edit
+              </button>
+            </div>
+
+            <div id="pub-feedback" class="hidden" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Manage User-Added Articles -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="bg-white border border-[#D5DEE6] editorial-rule-red p-6 rounded-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-serif-editorial text-xl font-bold text-[#12213A]">Your Published Articles</h2>
+                <p class="text-xs text-gray-500">Stored locally in this browser</p>
+              </div>
+              <button
+                id="export-custom-json-btn"
+                type="button"
+                class="text-xs font-semibold text-[#12213A] border border-[#D5DEE6] hover:bg-[#EEF2F5] px-3 py-1.5 rounded-sm transition-colors"
+              >
+                Export JSON
+              </button>
+            </div>
+
+            <div id="custom-articles-list"></div>
+          </div>
+
+          <div class="bg-[#EEF2F5] border border-[#D5DEE6] p-5 rounded-sm text-xs text-[#4B5563] space-y-2 leading-relaxed">
+            <p class="font-bold uppercase tracking-wider text-[#12213A]">How Local Publishing Works</p>
+            <p>
+              Because this is a static site running without a backend server, articles you create here are persisted in your browser&rsquo;s <code>localStorage</code>.
+            </p>
+            <p>
+              They automatically integrate with the homepage, topic filters, and live search bar on the same browser.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#12213A] text-gray-300 border-t-4 border-[#B63A3A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="font-serif-editorial text-xl font-bold text-white">THE STRATEGIC DESK</span>
+        <p class="text-xs text-gray-400 mt-1">&copy; 2026 The Strategic Desk. Founded by Glodi. Demo edition.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-sm">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="category.html" class="hover:text-white">All Topics</a>
+        <a href="team.html" class="hover:text-white">Our Team</a>
+        <a href="about.html" class="hover:text-white">About Us</a>
+        <a href="publish.html" class="hover:text-white">Add News</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="index.html#subscribe-banner" aria-label="Instagram" class="p-2 bg-white/10 hover:bg-[#B63A3A] text-white rounded-sm transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+        </a>
+        <a href="index.html#subscribe-banner" aria-label="LinkedIn" class="p-2 bg-white/10 hover:bg-[#B63A3A] text-white rounded-sm transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.65 8.65 22 11.1 22 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4V9Z"/></svg>
+        </a>
+        <a href="index.html#subscribe-banner" aria-label="Substack" class="p-2 bg-white/10 hover:bg-[#B63A3A] text-white rounded-sm transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836ZM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46ZM22.54 0H1.46v2.836h21.08V0Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
