@@ -45,8 +45,83 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. Global Chrome: Date, Mobile Menu, Live Search, Newsletter, Lazy Images
+     2. Global Chrome: Theme Toggle, Date, Mobile Menu, Live Search, Newsletter
      -------------------------------------------------------------------------- */
+
+  const THEME_STORAGE_KEY = "strategic_desk_theme_v1";
+
+  function getActiveTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    } catch (err) {
+      // Ignore if localStorage unavailable
+    }
+    updateThemeButtons(isDark);
+    updateChartTheme(isDark);
+  }
+
+  function updateThemeButtons(isDark) {
+    const buttons = document.querySelectorAll(".js-theme-toggle");
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      btn.setAttribute("title", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+      const labelEl = btn.querySelector(".js-theme-label");
+      const sunIcon = btn.querySelector(".js-icon-sun");
+      const moonIcon = btn.querySelector(".js-icon-moon");
+      if (labelEl) labelEl.textContent = isDark ? "Light" : "Dark";
+      if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+      if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+    });
+  }
+
+  function initThemeToggle() {
+    let saved = "light";
+    try {
+      saved = window.localStorage.getItem(THEME_STORAGE_KEY) || "light";
+    } catch (err) {
+      saved = "light";
+    }
+    applyTheme(saved);
+
+    const buttons = document.querySelectorAll(".js-theme-toggle");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const next = getActiveTheme() === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+    });
+  }
+
+  function updateChartTheme(isDark) {
+    if (!activeChartInstance) return;
+    const textColor = isDark ? "#EAEAE5" : "#141414";
+    const tickColor = isDark ? "#C2C2BA" : "#4A4A46";
+    const gridColor = isDark ? "rgba(201, 162, 39, 0.18)" : "#E5E7EB";
+    if (activeChartInstance.data.datasets && activeChartInstance.data.datasets[0]) {
+      const ds0 = activeChartInstance.data.datasets[0];
+      if (ds0.borderColor) {
+        ds0.borderColor = isDark ? "#EAEAE5" : "#0A0A0A";
+        ds0.backgroundColor = isDark ? "rgba(234, 234, 229, 0.12)" : "rgba(10, 10, 10, 0.10)";
+      } else {
+        ds0.backgroundColor = isDark ? "#EAEAE5" : "#0A0A0A";
+      }
+    }
+    activeChartInstance.options.plugins.legend.labels.color = textColor;
+    activeChartInstance.options.scales.y.ticks.color = tickColor;
+    activeChartInstance.options.scales.x.ticks.color = tickColor;
+    activeChartInstance.options.scales.y.grid.color = gridColor;
+    activeChartInstance.update();
+  }
 
   function initEditorialDate() {
     const el = document.getElementById("current-date");
@@ -655,11 +730,24 @@
         if (activeChartInstance) {
           activeChartInstance.destroy();
         }
+        const chartDark = getActiveTheme() === "dark";
+        const chartDatasets = article.chart.datasets.map(function (ds, idx) {
+          const copy = Object.assign({}, ds);
+          if (idx === 0 && chartDark) {
+            if (copy.borderColor) {
+              copy.borderColor = "#EAEAE5";
+              copy.backgroundColor = "rgba(234, 234, 229, 0.12)";
+            } else {
+              copy.backgroundColor = "#EAEAE5";
+            }
+          }
+          return copy;
+        });
         activeChartInstance = new window.Chart(canvas.getContext("2d"), {
           type: article.chart.type || "bar",
           data: {
             labels: article.chart.labels,
-            datasets: article.chart.datasets
+            datasets: chartDatasets
           },
           options: {
             responsive: true,
@@ -668,7 +756,7 @@
               legend: {
                 position: "bottom",
                 labels: {
-                  color: "#141414",
+                  color: chartDark ? "#EAEAE5" : "#141414",
                   font: { family: "Inter, sans-serif", size: 12 }
                 }
               }
@@ -676,12 +764,12 @@
             scales: {
               y: {
                 beginAtZero: true,
-                grid: { color: "#E5E7EB" },
-                ticks: { color: "#4A4A46" }
+                grid: { color: chartDark ? "rgba(201, 162, 39, 0.18)" : "#E5E7EB" },
+                ticks: { color: chartDark ? "#C2C2BA" : "#4A4A46" }
               },
               x: {
                 grid: { display: false },
-                ticks: { color: "#4A4A46" }
+                ticks: { color: chartDark ? "#C2C2BA" : "#4A4A46" }
               }
             }
           }
@@ -1550,6 +1638,7 @@
      -------------------------------------------------------------------------- */
 
   document.addEventListener("DOMContentLoaded", function () {
+    initThemeToggle();
     initEditorialDate();
     initMobileMenu();
     initLiveSearch();

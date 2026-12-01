@@ -1,13 +1,6 @@
 /* ==========================================================================
    The Strategic Desk — Black, Gold & White Frosted Glass UI Stylesheet
-   Tactile 3D Glassmorphism + Spacious Reading Layout
-   Colours:
-     Black (Header, Footer, Hero): #0A0A0A
-     Gold Accent:                  #C9A227
-     Gold Accessible Text (Light): #85660D (WCAG AA on #FFFFFF & #F5F5F2)
-     Light Grey Surface:           #F5F5F2
-     White Background:             #FFFFFF
-     Near-Black Body Copy:         #141414
+   Supports both Light Mode (default) and Dark Mode ([data-theme="dark"])
    ========================================================================== */
 
 :root {
@@ -31,7 +24,7 @@ html {
   background-color: var(--sd-white);
 }
 
-/* Subtle ambient warm-gold & slate backdrop so frosted glass panels catch depth */
+/* Light Mode Ambient Backdrop */
 body {
   overflow-x: hidden;
   line-height: 1.65;
@@ -41,6 +34,7 @@ body {
     radial-gradient(circle at 88% 42%, rgba(10, 10, 10, 0.045) 0%, transparent 44%),
     radial-gradient(circle at 22% 82%, rgba(201, 162, 39, 0.06) 0%, transparent 45%);
   background-attachment: fixed;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .font-serif-editorial {
@@ -90,7 +84,7 @@ select:focus-visible {
    -------------------------------------------------------------------------- */
 
 .sd-glass-header {
-  background-color: rgba(10, 10, 10, 0.84);
+  background-color: rgba(10, 10, 10, 0.86);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border-bottom: 1.5px solid rgba(201, 162, 39, 0.72);
@@ -114,7 +108,7 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Pure Frosted Glass Cards & Panels (Clean Glass UI, No Hard 3D Offsets)
+   Pure Frosted Glass Cards & Panels (Clean Glass UI)
    -------------------------------------------------------------------------- */
 
 .sd-box-3d {
@@ -160,7 +154,7 @@ select:focus-visible {
 }
 
 .sd-box-3d-dark {
-  background-color: rgba(18, 18, 18, 0.72);
+  background-color: rgba(18, 18, 18, 0.76);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border: 1px solid rgba(201, 162, 39, 0.55);
@@ -339,4 +333,180 @@ select:focus-visible {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* ==========================================================================
+   DARK THEME ([data-theme="dark"]) — Smoked Obsidian Glass & Gold
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --sd-text: #EAEAE5;
+  --sd-muted: #B8B8B0;
+  --sd-surface: #141414;
+  --sd-border: rgba(201, 162, 39, 0.28);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: #080808 !important;
+  color: #EAEAE5 !important;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(201, 162, 39, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 86% 45%, rgba(201, 162, 39, 0.08) 0%, transparent 46%),
+    radial-gradient(circle at 25% 84%, rgba(201, 162, 39, 0.10) 0%, transparent 45%);
+}
+
+html[data-theme="dark"] .sd-glass-surface-band {
+  background-color: rgba(16, 16, 16, 0.78) !important;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(201, 162, 39, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.03) 0%, transparent 45%);
+  border-color: rgba(201, 162, 39, 0.25) !important;
+}
+
+html[data-theme="dark"] .sd-box-3d,
+html[data-theme="dark"] .sd-box-3d-static,
+html[data-theme="dark"] .sd-card {
+  background-color: rgba(22, 22, 22, 0.76) !important;
+  border-color: rgba(201, 162, 39, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 30px -10px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .sd-box-3d:hover {
+  background-color: rgba(28, 28, 28, 0.88) !important;
+  border-color: rgba(201, 162, 39, 0.85) !important;
+}
+
+html[data-theme="dark"] .sd-box-3d-surface,
+html[data-theme="dark"] .sd-card-surface {
+  background-color: rgba(24, 24, 24, 0.78) !important;
+  border-color: rgba(201, 162, 39, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 30px -10px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] main .bg-white {
+  background-color: rgba(22, 22, 22, 0.82) !important;
+}
+
+html[data-theme="dark"] main .bg-\[\#F5F5F2\] {
+  background-color: rgba(28, 28, 28, 0.82) !important;
+}
+
+/* Text colors inside dark mode (keep #0A0A0A dark text on gold buttons!) */
+html[data-theme="dark"] main .text-\[\#0A0A0A\],
+html[data-theme="dark"] main .text-\[\#141414\] {
+  color: #F5F5F2 !important;
+}
+
+html[data-theme="dark"] main .bg-\[\#C9A227\],
+html[data-theme="dark"] .bg-\[\#C9A227\] {
+  color: #0A0A0A !important;
+}
+
+html[data-theme="dark"] main .bg-\[\#C9A227\] * {
+  color: #0A0A0A !important;
+}
+
+html[data-theme="dark"] main .text-\[\#4A4A46\],
+html[data-theme="dark"] main .text-gray-500,
+html[data-theme="dark"] main .text-gray-600 {
+  color: #C2C2BA !important;
+}
+
+html[data-theme="dark"] main .text-\[\#85660D\],
+html[data-theme="dark"] .search-results-panel .text-\[\#85660D\] {
+  color: #D4AF37 !important;
+}
+
+html[data-theme="dark"] main .border-\[\#DFDDD4\],
+html[data-theme="dark"] main .border-\[\#D8D4C8\],
+html[data-theme="dark"] main .border-\[\#0A0A0A\] {
+  border-color: rgba(201, 162, 39, 0.28) !important;
+}
+
+html[data-theme="dark"] .headline-link:hover {
+  color: #C9A227 !important;
+}
+
+/* Dark mode inputs, selects, textareas, and search dropdown */
+html[data-theme="dark"] main input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] main textarea,
+html[data-theme="dark"] main select {
+  background-color: #141414 !important;
+  color: #F5F5F2 !important;
+  border-color: rgba(201, 162, 39, 0.38) !important;
+}
+
+html[data-theme="dark"] main input::placeholder,
+html[data-theme="dark"] main textarea::placeholder {
+  color: #8E8E86 !important;
+}
+
+html[data-theme="dark"] .search-results-panel {
+  background-color: rgba(18, 18, 18, 0.94) !important;
+  border-color: rgba(201, 162, 39, 0.45) !important;
+  color: #F5F5F2 !important;
+}
+
+html[data-theme="dark"] .search-results-panel a {
+  border-color: rgba(201, 162, 39, 0.2) !important;
+}
+
+html[data-theme="dark"] .search-results-panel a:hover {
+  background-color: rgba(201, 162, 39, 0.12) !important;
+}
+
+html[data-theme="dark"] .search-results-panel .text-\[\#0A0A0A\] {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .search-results-panel .text-\[\#4A4A46\] {
+  color: #B8B8B0 !important;
+}
+
+/* Dark mode article prose & callouts */
+html[data-theme="dark"] .article-prose {
+  color: #E2E2DC;
+}
+
+html[data-theme="dark"] .article-prose h2,
+html[data-theme="dark"] .article-prose h3 {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .article-prose > p:first-of-type::first-letter {
+  color: #C9A227;
+}
+
+html[data-theme="dark"] .article-prose blockquote.pull-quote,
+html[data-theme="dark"] .article-prose ul.key-points {
+  background-color: rgba(24, 24, 24, 0.82);
+  color: #F5F5F2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Dark mode table rows & hover */
+html[data-theme="dark"] #strategic-index-table thead tr {
+  background-color: rgba(201, 162, 39, 0.14) !important;
+}
+
+html[data-theme="dark"] #strategic-index-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Dark mode category filter buttons */
+html[data-theme="dark"] #category-filter-bar button[aria-pressed="true"] {
+  background-color: #C9A227 !important;
+  color: #0A0A0A !important;
+  border-color: #C9A227 !important;
+}
+
+html[data-theme="dark"] #category-filter-bar button[aria-pressed="false"] {
+  background-color: rgba(22, 22, 22, 0.82) !important;
+  color: #F5F5F2 !important;
+  border-color: rgba(201, 162, 39, 0.35) !important;
 }
