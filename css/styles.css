@@ -1,22 +1,26 @@
 /* ==========================================================================
-   The Strategic Desk — Editorial Stylesheet (Modern Reference Theme)
+   The Strategic Desk — Black, Gold & White Frosted Glass UI Stylesheet
+   Tactile 3D Glassmorphism + Spacious Reading Layout
    Colours:
-     Deep Navy:      #12213A
-     Red Accent:     #B63A3A
-     Light GreyBlue: #EEF2F5
-     White:          #FFFFFF
-     Dark Text:      #1F2937
+     Black (Header, Footer, Hero): #0A0A0A
+     Gold Accent:                  #C9A227
+     Gold Accessible Text (Light): #85660D (WCAG AA on #FFFFFF & #F5F5F2)
+     Light Grey Surface:           #F5F5F2
+     White Background:             #FFFFFF
+     Near-Black Body Copy:         #141414
    ========================================================================== */
 
 :root {
-  --sd-navy: #12213A;
-  --sd-navy-dark: #0B1526;
-  --sd-red: #B63A3A;
-  --sd-red-hover: #992D2D;
-  --sd-surface: #EEF2F5;
-  --sd-border: #DCE4EC;
-  --sd-text: #1F2937;
-  --sd-muted: #4B5563;
+  --sd-black: #0A0A0A;
+  --sd-black-soft: #171717;
+  --sd-gold: #C9A227;
+  --sd-gold-hover: #D4AF37;
+  --sd-gold-text: #85660D;
+  --sd-surface: #F5F5F2;
+  --sd-border: #D8D4C8;
+  --sd-shadow-edge: #E4DFD1;
+  --sd-text: #141414;
+  --sd-muted: #4A4A46;
   --sd-white: #FFFFFF;
 }
 
@@ -25,6 +29,18 @@ html {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--sd-text);
   background-color: var(--sd-white);
+}
+
+/* Subtle ambient warm-gold & slate backdrop so frosted glass panels catch depth */
+body {
+  overflow-x: hidden;
+  line-height: 1.65;
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(201, 162, 39, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 42%, rgba(10, 10, 10, 0.045) 0%, transparent 44%),
+    radial-gradient(circle at 22% 82%, rgba(201, 162, 39, 0.06) 0%, transparent 45%);
+  background-attachment: fixed;
 }
 
 .font-serif-editorial {
@@ -37,12 +53,12 @@ html {
   top: -100px;
   left: 1rem;
   z-index: 100;
-  background-color: var(--sd-red);
-  color: var(--sd-white);
+  background-color: var(--sd-gold);
+  color: var(--sd-black);
   padding: 0.625rem 1rem;
   font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: 0.375rem;
+  font-weight: 700;
+  border-radius: 0.25rem;
   text-decoration: none;
 }
 
@@ -56,29 +72,127 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--sd-red);
+  outline: 2px solid var(--sd-gold);
   outline-offset: 2px;
 }
 
-/* Editorial rules & cards */
+/* Politico-inspired editorial rules */
 .editorial-rule-top {
-  border-top: 2px solid var(--sd-navy);
+  border-top: 2px solid var(--sd-black);
 }
 
-.editorial-rule-red {
-  border-top: 3px solid var(--sd-red);
+.editorial-rule-gold {
+  border-top: 2px solid var(--sd-gold);
 }
 
+/* --------------------------------------------------------------------------
+   Frosted Glass Header & Ambient Section Bands
+   -------------------------------------------------------------------------- */
+
+.sd-glass-header {
+  background-color: rgba(10, 10, 10, 0.84);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1.5px solid rgba(201, 162, 39, 0.72);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+}
+
+.sd-glass-hero-band {
+  background-color: #0A0A0A;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(201, 162, 39, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(201, 162, 39, 0.14) 0%, transparent 46%);
+}
+
+.sd-glass-surface-band {
+  background-color: rgba(245, 245, 242, 0.78);
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(201, 162, 39, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(10, 10, 10, 0.04) 0%, transparent 45%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* --------------------------------------------------------------------------
+   Pure Frosted Glass Cards & Panels (Clean Glass UI, No Hard 3D Offsets)
+   -------------------------------------------------------------------------- */
+
+.sd-box-3d {
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(216, 212, 200, 0.85);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px -10px rgba(10, 10, 10, 0.10);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sd-box-3d:hover {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(201, 162, 39, 0.85);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 12px 28px -10px rgba(10, 10, 10, 0.14);
+}
+
+.sd-box-3d-static {
+  background-color: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(216, 212, 200, 0.85);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px -10px rgba(10, 10, 10, 0.09);
+}
+
+.sd-box-3d-surface {
+  background-color: rgba(245, 245, 242, 0.72);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(216, 212, 200, 0.85);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    0 8px 24px -10px rgba(10, 10, 10, 0.09);
+}
+
+.sd-box-3d-dark {
+  background-color: rgba(18, 18, 18, 0.72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 14px 36px -12px rgba(0, 0, 0, 0.45);
+}
+
+.sd-image-3d {
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  border-radius: 0.375rem;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Legacy helpers mapped to clean frosted glass */
 .sd-card {
-  background-color: var(--sd-white);
-  border: 1px solid var(--sd-border);
-  border-radius: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(216, 212, 200, 0.85);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 22px -10px rgba(10, 10, 10, 0.09);
 }
 
 .sd-card-surface {
-  background-color: var(--sd-surface);
-  border: 1px solid var(--sd-border);
-  border-radius: 0.75rem;
+  background-color: rgba(245, 245, 242, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(216, 212, 200, 0.85);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 22px -10px rgba(10, 10, 10, 0.09);
 }
 
 /* Reading progress bar on article.html */
@@ -88,75 +202,81 @@ select:focus-visible {
   left: 0;
   width: 100%;
   height: 3px;
-  background-color: rgba(18, 33, 58, 0.12);
+  background-color: rgba(10, 10, 10, 0.15);
   z-index: 60;
 }
 
 .reading-progress-bar {
   width: 0%;
   height: 100%;
-  background-color: var(--sd-red);
+  background-color: var(--sd-gold);
 }
 
-/* Long-read article typography (max-width ~700px) */
+/* Long-read article typography (spacious ~720px measure) */
 .article-prose {
-  max-width: 700px;
-  font-size: 1.0625rem;
-  line-height: 1.78;
+  max-width: 720px;
+  font-size: 1.075rem;
+  line-height: 1.84;
   color: var(--sd-text);
 }
 
 .article-prose p {
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.55rem;
 }
 
 .article-prose h2 {
   font-family: 'Source Serif 4', Georgia, serif;
   font-size: 1.55rem;
   font-weight: 700;
-  line-height: 1.28;
-  color: var(--sd-navy);
-  margin-top: 2.25rem;
-  margin-bottom: 0.85rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--sd-border);
+  line-height: 1.3;
+  color: var(--sd-black);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--sd-gold);
 }
 
 .article-prose h3 {
   font-family: 'Source Serif 4', Georgia, serif;
   font-size: 1.225rem;
   font-weight: 700;
-  color: var(--sd-navy);
-  margin-top: 1.65rem;
-  margin-bottom: 0.65rem;
+  color: var(--sd-black);
+  margin-top: 1.8rem;
+  margin-bottom: 0.75rem;
 }
 
 .article-prose blockquote.pull-quote {
-  margin: 2rem 0;
-  padding: 1.25rem 1.5rem;
-  border-left: 4px solid var(--sd-red);
-  background-color: var(--sd-surface);
-  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 2.25rem 0;
+  padding: 1.5rem 1.75rem;
+  border-left: 4px solid var(--sd-gold);
+  background-color: rgba(245, 245, 242, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 20px -10px rgba(10, 10, 10, 0.08);
+  border-radius: 0 0.375rem 0.375rem 0;
   font-family: 'Source Serif 4', Georgia, serif;
   font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.48;
-  color: var(--sd-navy);
+  line-height: 1.52;
+  color: var(--sd-black);
 }
 
 .article-prose ul.key-points {
-  margin: 1.5rem 0;
-  padding: 1.25rem 1.5rem 1.25rem 2.25rem;
-  background-color: var(--sd-surface);
-  border-top: 2px solid var(--sd-navy);
-  border-radius: 0 0 0.5rem 0.5rem;
+  margin: 1.75rem 0;
+  padding: 1.4rem 1.75rem 1.4rem 2.4rem;
+  background-color: rgba(245, 245, 242, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 2px solid var(--sd-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 20px -10px rgba(10, 10, 10, 0.08);
+  border-radius: 0 0 0.375rem 0.375rem;
   list-style-type: square;
 }
 
 .article-prose ul.key-points li {
-  margin-bottom: 0.5rem;
-  font-size: 0.975rem;
-  line-height: 1.6;
+  margin-bottom: 0.65rem;
+  font-size: 1rem;
+  line-height: 1.68;
 }
 
 .article-prose ul.key-points li:last-child {
@@ -167,12 +287,12 @@ select:focus-visible {
 .article-prose > p:first-of-type::first-letter {
   font-family: 'Source Serif 4', Georgia, serif;
   float: left;
-  font-size: 3.4rem;
+  font-size: 3.45rem;
   line-height: 0.85;
-  padding-right: 0.6rem;
+  padding-right: 0.65rem;
   padding-top: 0.25rem;
   font-weight: 700;
-  color: var(--sd-navy);
+  color: var(--sd-black);
 }
 
 /* Image framing */
@@ -188,21 +308,25 @@ select:focus-visible {
   object-fit: cover;
 }
 
-/* Simple editorial hover state */
+/* Subtle editorial hover state */
 .headline-link:hover {
-  color: var(--sd-red);
+  color: var(--sd-gold-text);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--sd-gold);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
-/* Search results dropdown */
+/* Frosted Glass Search Results Dropdown */
 .search-results-panel {
   max-height: 360px;
   overflow-y: auto;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
 
-/* Line-clamp utilities for clean card heights */
+/* Line-clamp utilities */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

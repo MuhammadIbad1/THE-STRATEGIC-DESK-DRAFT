@@ -37,33 +37,37 @@ window.STRATEGIC_DESK = (function () {
       id: "glodi",
       name: "Glodi",
       role: "Founder & Editor-in-Chief",
+      tier: "leadership",
       bio: "Glodi founded The Strategic Desk to bridge daily policy reporting and long-horizon geopolitical analysis. Previously an independent strategic risk advisor, he oversees editorial direction, standards, and flagship essays.",
       specialisations: ["Grand Strategy", "Sovereign Risk", "Diplomatic History"],
       avatar: "https://picsum.photos/seed/glodi-editor/400/400",
       email: "glodi@strategicdesk.example"
     },
     {
+      id: "henrik-solberg",
+      name: "Henrik Solberg",
+      role: "Defence & Security Editor",
+      tier: "leadership",
+      bio: "Henrik leads coverage of naval procurement, Arctic and maritime deterrence, and defence-industrial supply chains. His reporting focuses on how fiscal limits shape military doctrine.",
+      specialisations: ["Maritime Deterrence", "Defence Industry", "Force Posture"],
+      avatar: "https://picsum.photos/seed/henrik-solberg/400/400",
+      email: "h.solberg@strategicdesk.example"
+    },
+    {
       id: "clara-vance",
       name: "Clara Vance",
       role: "Senior Economics Correspondent",
+      tier: "writer",
       bio: "Clara covers international macroeconomics, sovereign debt restructuring, and reserve-currency fragmentation. She spent a decade reporting on central bank policy and cross-border capital flows.",
       specialisations: ["Central Banking", "Sovereign Debt", "Trade Corridors"],
       avatar: "https://picsum.photos/seed/clara-vance/400/400",
       email: "c.vance@strategicdesk.example"
     },
     {
-      id: "henrik-solberg",
-      name: "Henrik Solberg",
-      role: "Defence & Security Editor",
-      bio: "Henrik analyses naval procurement, Arctic and maritime deterrence, and defence-industrial supply chains. His reporting focuses on how fiscal limits shape military doctrine.",
-      specialisations: ["Maritime Deterrence", "Defence Industry", "Force Posture"],
-      avatar: "https://picsum.photos/seed/henrik-solberg/400/400",
-      email: "h.solberg@strategicdesk.example"
-    },
-    {
       id: "nadia-khoury",
       name: "Nadia Khoury",
       role: "Diplomatic Affairs Columnist",
+      tier: "writer",
       bio: "Nadia tracks multilateral negotiations, energy transit agreements, and sanctions enforcement across regional blocs. She holds a master's degree in international public law.",
       specialisations: ["Treaty Law", "Energy Diplomacy", "Sanctions Policy"],
       avatar: "https://picsum.photos/seed/nadia-khoury/400/400",
@@ -73,6 +77,7 @@ window.STRATEGIC_DESK = (function () {
       id: "darius-okafor",
       name: "Darius Okafor",
       role: "Geopolitics & Infrastructure Analyst",
+      tier: "writer",
       bio: "Darius examines overland rail corridors, port concessions, and critical mineral processing hubs across emerging economies.",
       specialisations: ["Critical Minerals", "Port Infrastructure", "Regional Blocs"],
       avatar: "https://picsum.photos/seed/darius-okafor/400/400",
@@ -82,6 +87,7 @@ window.STRATEGIC_DESK = (function () {
       id: "mei-lin-zhao",
       name: "Mei-Lin Zhao",
       role: "Technology & Strategic Policy Reporter",
+      tier: "writer",
       bio: "Mei-Lin reports on semiconductor export controls, undersea cable governance, and dual-use aerospace standards.",
       specialisations: ["Export Controls", "Subsea Cables", "Dual-Use Tech"],
       avatar: "https://picsum.photos/seed/meilin-zhao/400/400",
@@ -116,12 +122,12 @@ window.STRATEGIC_DESK = (function () {
           {
             label: "Maritime Strait Route (%)",
             data: [84, 81, 76, 71, 65],
-            backgroundColor: "#12213A"
+            backgroundColor: "#0A0A0A"
           },
           {
             label: "Meridian Rail Corridor (%)",
             data: [16, 19, 24, 29, 35],
-            backgroundColor: "#B63A3A"
+            backgroundColor: "#C9A227"
           }
         ],
         source: "Source: Strategic Desk Transport Model (Fictional Demo Dataset)."
@@ -162,16 +168,16 @@ window.STRATEGIC_DESK = (function () {
           {
             label: "Primary Reserve Currency (%)",
             data: [68, 65, 62, 58, 55, 52],
-            borderColor: "#12213A",
-            backgroundColor: "rgba(18, 33, 58, 0.12)",
+            borderColor: "#0A0A0A",
+            backgroundColor: "rgba(10, 10, 10, 0.10)",
             tension: 0.25,
             fill: true
           },
           {
             label: "Gold & Regional Bilateral Assets (%)",
             data: [14, 17, 20, 23, 26, 29],
-            borderColor: "#B63A3A",
-            backgroundColor: "rgba(182, 58, 58, 0.10)",
+            borderColor: "#C9A227",
+            backgroundColor: "rgba(201, 162, 39, 0.16)",
             tension: 0.25,
             fill: true
           }
@@ -213,12 +219,12 @@ window.STRATEGIC_DESK = (function () {
           {
             label: "Crewed Surface Combatants (%)",
             data: [88, 84, 79, 73, 68],
-            backgroundColor: "#12213A"
+            backgroundColor: "#0A0A0A"
           },
           {
             label: "Uncrewed & Seabed Sensors (%)",
             data: [12, 16, 21, 27, 32],
-            backgroundColor: "#B63A3A"
+            backgroundColor: "#C9A227"
           }
         ],
         source: "Source: Strategic Desk Defence Estimates (Fictional Demo Data)."

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Strategic Desk — Geopolitical News, Economics &amp; Security Analysis</title>
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
   <!-- SEO & Open Graph Meta Tags -->
   <meta name="description" content="The Strategic Desk delivers sober, evidence-led reporting and long-form analysis on geopolitics, international economics, defence, and foreign policy.">
   <meta name="keywords" content="geopolitics, global economics, defence analysis, foreign policy, diplomacy, strategic risk">
@@ -26,31 +29,31 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-white text-[#1F2937] antialiased flex flex-col min-h-screen">
+<body class="bg-white text-[#141414] antialiased flex flex-col min-h-screen">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top Utility Bar -->
-  <div class="bg-[#12213A] text-gray-200 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+  <!-- 1. Top Utility Bar -->
+  <div class="bg-[#0A0A0A] text-gray-200 border-b border-[#C9A227]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2.5 text-xs">
       <div class="flex items-center gap-3">
         <time id="current-date" class="font-medium tracking-wide text-gray-200">Monday, 30 November 2026</time>
-        <span class="hidden sm:inline text-white/30" aria-hidden="true">|</span>
-        <span class="hidden sm:inline text-gray-300">Independent Geopolitical &amp; Economic Intelligence</span>
+        <span class="hidden sm:inline text-[#C9A227]/60" aria-hidden="true">|</span>
+        <span class="hidden sm:inline text-gray-300">Geopolitical &amp; Economic Intelligence</span>
       </div>
 
-      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
         <!-- Live Search -->
-        <div class="relative js-search-wrapper flex-1 sm:flex-initial sm:w-60">
+        <div class="relative js-search-wrapper flex-1 sm:flex-initial sm:w-56">
           <label for="desktop-search" class="sr-only">Search articles by title or category</label>
           <input
             id="desktop-search"
             type="search"
-            placeholder="Search title or topic..."
+            placeholder="Search title or desk..."
             autocomplete="off"
-            class="js-site-search w-full bg-[#0B1526] border border-white/20 rounded-md px-3 py-1.5 text-xs text-white placeholder-gray-400 focus:border-[#B63A3A]"
+            class="js-site-search w-full min-h-[36px] bg-[#171717] border border-[#C9A227]/40 rounded-sm px-3 py-1.5 text-xs text-white placeholder-gray-400 focus:border-[#C9A227]"
           >
           <div
-            class="js-search-results search-results-panel hidden absolute right-0 mt-1 w-80 max-w-[90vw] bg-white border border-[#DCE4EC] shadow-lg rounded-lg z-50 text-left"
+            class="js-search-results search-results-panel hidden absolute right-0 mt-1 w-80 max-w-[90vw] border border-[#DFDDD4] shadow-xl rounded-sm z-50 text-left"
             role="region"
             aria-label="Search results"
           ></div>
@@ -58,13 +61,13 @@
 
         <a
           href="publish.html"
-          class="border border-white/25 hover:bg-white/10 text-white font-semibold px-3 py-1.5 rounded-md transition-colors whitespace-nowrap"
+          class="min-h-[36px] inline-flex items-center border border-[#C9A227]/60 hover:bg-[#171717] text-[#C9A227] font-semibold px-3 py-1.5 rounded-sm transition-colors whitespace-nowrap"
         >
-          + Add News
+          + Publish
         </a>
         <a
           href="#subscribe-banner"
-          class="bg-[#B63A3A] hover:bg-[#992D2D] text-white font-semibold px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap"
+          class="min-h-[36px] inline-flex items-center bg-[#C9A227] hover:bg-[#D4AF37] text-[#0A0A0A] font-bold px-3.5 py-1.5 rounded-sm transition-colors whitespace-nowrap"
         >
           Subscribe
         </a>
@@ -72,24 +75,27 @@
     </div>
   </div>
 
-  <!-- Clean Editorial Header -->
-  <header class="bg-white border-b border-[#DCE4EC] sticky top-0 z-40">
+  <!-- 2. Frosted Glass Black Header with Logo & Navigation -->
+  <header class="sd-glass-header text-white sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between py-4">
-        <a href="index.html" class="inline-flex flex-col">
-          <span class="font-serif-editorial text-2xl sm:text-[1.75rem] font-bold tracking-tight text-[#12213A]">
-            THE STRATEGIC DESK
-          </span>
-          <span class="text-[10px] uppercase tracking-[0.22em] text-[#4B5563] font-semibold">
-            Global Affairs &middot; Markets &middot; Security
+      <div class="flex items-center justify-between py-3.5 gap-4">
+        <a href="index.html" class="inline-flex items-center gap-3 min-w-0">
+          <img src="assets/logo.svg" alt="The Strategic Desk logo" class="w-10 h-10 shrink-0">
+          <span class="flex flex-col min-w-0">
+            <span class="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-white truncate">
+              THE STRATEGIC DESK
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#C9A227] font-semibold">
+              Global Affairs &middot; Markets &middot; Security
+            </span>
           </span>
         </a>
 
-        <!-- Mobile Menu Button -->
+        <!-- Mobile Menu Button (44px+ tap target) -->
         <button
           id="mobile-menu-btn"
           type="button"
-          class="lg:hidden inline-flex items-center justify-center p-2 rounded-md border border-[#DCE4EC] text-[#12213A] hover:bg-[#EEF2F5]"
+          class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-sm border border-[#C9A227]/60 text-[#C9A227] hover:bg-[#171717]"
           aria-controls="mobile-menu-panel"
           aria-expanded="false"
           aria-label="Toggle navigation menu"
@@ -100,248 +106,249 @@
         </button>
 
         <!-- Desktop Navigation -->
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-semibold">
-          <a href="index.html" aria-current="page" class="text-[#B63A3A] border-b-2 border-[#B63A3A] pb-1">Home</a>
-          <a href="category.html?cat=geopolitics" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Geopolitics</a>
-          <a href="category.html?cat=economics" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Economics</a>
-          <a href="category.html?cat=defence" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Defence &amp; Security</a>
-          <a href="category.html?cat=diplomacy" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Diplomacy &amp; Foreign Policy</a>
-          <a href="team.html" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">Our Team</a>
-          <a href="about.html" class="text-[#12213A] hover:text-[#B63A3A] pb-1 border-b-2 border-transparent transition-colors">About Us</a>
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 text-[13px] font-semibold">
+          <a href="index.html" aria-current="page" class="text-[#C9A227] border-b-2 border-[#C9A227] pb-1">Home</a>
+          <a href="category.html?cat=geopolitics" class="text-gray-200 hover:text-[#C9A227] pb-1 border-b-2 border-transparent transition-colors">Geopolitics</a>
+          <a href="category.html?cat=economics" class="text-gray-200 hover:text-[#C9A227] pb-1 border-b-2 border-transparent transition-colors">Economics</a>
+          <a href="category.html?cat=defence" class="text-gray-200 hover:text-[#C9A227] pb-1 border-b-2 border-transparent transition-colors">Defence &amp; Security</a>
+          <a href="category.html?cat=diplomacy" class="text-gray-200 hover:text-[#C9A227] pb-1 border-b-2 border-transparent transition-colors">Diplomacy &amp; Foreign Policy</a>
+          <a href="team.html" class="text-gray-200 hover:text-[#C9A227] pb-1 border-b-2 border-transparent transition-colors">Our Team</a>
+          <a href="about.html" class="text-gray-200 hover:text-[#C9A227] pb-1 border-b-2 border-transparent transition-colors">About Us</a>
         </nav>
       </div>
 
       <!-- Mobile Navigation Panel -->
-      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-[#DCE4EC] py-3 space-y-1 text-sm">
-        <a href="index.html" aria-current="page" class="block py-2 px-3 bg-[#EEF2F5] font-bold text-[#12213A] rounded-md">Home</a>
-        <a href="category.html?cat=geopolitics" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Geopolitics</a>
-        <a href="category.html?cat=economics" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Economics</a>
-        <a href="category.html?cat=defence" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Defence &amp; Security</a>
-        <a href="category.html?cat=diplomacy" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Diplomacy &amp; Foreign Policy</a>
-        <a href="team.html" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">Our Team</a>
-        <a href="about.html" class="block py-2 px-3 text-[#1F2937] hover:bg-[#EEF2F5] rounded-md">About Us</a>
-        <a href="publish.html" class="block py-2 px-3 bg-[#B63A3A] font-semibold text-white rounded-md">+ Add Article / News</a>
+      <nav id="mobile-menu-panel" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-[#C9A227]/30 py-3 space-y-1 text-sm">
+        <a href="index.html" aria-current="page" class="block py-2.5 px-3 bg-[#171717] font-bold text-[#C9A227] rounded-sm">Home</a>
+        <a href="category.html?cat=geopolitics" class="block py-2.5 px-3 text-gray-200 hover:bg-[#171717] hover:text-[#C9A227] rounded-sm">Geopolitics</a>
+        <a href="category.html?cat=economics" class="block py-2.5 px-3 text-gray-200 hover:bg-[#171717] hover:text-[#C9A227] rounded-sm">Economics</a>
+        <a href="category.html?cat=defence" class="block py-2.5 px-3 text-gray-200 hover:bg-[#171717] hover:text-[#C9A227] rounded-sm">Defence &amp; Security</a>
+        <a href="category.html?cat=diplomacy" class="block py-2.5 px-3 text-gray-200 hover:bg-[#171717] hover:text-[#C9A227] rounded-sm">Diplomacy &amp; Foreign Policy</a>
+        <a href="team.html" class="block py-2.5 px-3 text-gray-200 hover:bg-[#171717] hover:text-[#C9A227] rounded-sm">Our Team</a>
+        <a href="about.html" class="block py-2.5 px-3 text-gray-200 hover:bg-[#171717] hover:text-[#C9A227] rounded-sm">About Us</a>
+        <a href="publish.html" class="block py-2.5 px-3 bg-[#C9A227] font-bold text-[#0A0A0A] rounded-sm">+ Publish Demo Article</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="flex-1">
-    <!-- 1. Hero Split Card (Rounded Deep Navy Banner) -->
-    <section aria-label="Featured Story" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-6">
-      <div id="hero-story"></div>
-    </section>
-
-    <!-- 2. Breaking Briefings (4-Column Card Strip) -->
-    <section aria-label="Breaking Briefings" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex items-baseline justify-between mb-5">
-        <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Breaking Briefings</h2>
-        <a href="category.html" class="text-xs font-bold text-[#12213A] hover:text-[#B63A3A] transition-colors">
-          See All &rarr;
-        </a>
-      </div>
-      <div id="breaking-briefings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </section>
-
-    <!-- 3. Strategic Index Table + Compact 2-Column Latest Analysis -->
-    <section aria-label="Strategic Index and Latest Analysis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left: Strategic Indicators Ranking Card -->
-        <div class="lg:col-span-6">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Strategic Index</h2>
-            <div class="flex items-center gap-2">
-              <button
-                id="indicator-prev"
-                type="button"
-                aria-label="Previous indicator table"
-                class="w-7 h-7 inline-flex items-center justify-center rounded-full border border-[#DCE4EC] text-[#12213A] hover:bg-[#EEF2F5] text-xs font-bold"
-              >
-                &larr;
-              </button>
-              <button
-                id="indicator-next"
-                type="button"
-                aria-label="Next indicator table"
-                class="w-7 h-7 inline-flex items-center justify-center rounded-full border border-[#DCE4EC] text-[#12213A] hover:bg-[#EEF2F5] text-xs font-bold"
-              >
-                &rarr;
-              </button>
-            </div>
-          </div>
-
-          <div id="strategic-index-card" class="sd-card overflow-hidden">
-            <div class="px-4 py-3 border-b border-[#DCE4EC] flex items-center justify-between bg-white">
-              <span id="indicator-label" class="text-sm font-bold text-[#12213A]">Strategic Corridors</span>
-              <span class="text-[11px] font-semibold text-[#B63A3A] uppercase tracking-wider">Demo Data Desk</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table id="strategic-index-table" class="w-full border-collapse"></table>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Compact 2-Column Latest Analysis Grid (6 stories) -->
-        <div class="lg:col-span-6">
-          <div class="flex items-baseline justify-between mb-4">
-            <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Latest Analysis</h2>
-            <a href="category.html" class="text-xs font-bold text-[#12213A] hover:text-[#B63A3A] transition-colors">
-              See All &rarr;
-            </a>
-          </div>
-          <div id="latest-analysis-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Editor's Pick (Grey-Blue Surface Card) + Spotlight Overlay Feature -->
-    <section aria-label="Editor's Pick and Data Spotlight" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Left: Editor's Pick Panel -->
-        <div class="lg:col-span-6 sd-card-surface rounded-2xl p-6 sm:p-7 flex flex-col">
-          <div class="flex items-baseline justify-between mb-5">
-            <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Editor&rsquo;s Pick</h2>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#B63A3A]">Selected by Glodi</span>
-          </div>
-          <div id="editors-pick-list" class="flex-1 flex flex-col justify-between"></div>
-        </div>
-
-        <!-- Right: Dark Overlay Feature Spotlight -->
-        <div id="spotlight-feature" class="lg:col-span-6"></div>
-      </div>
-    </section>
-
-    <!-- 5. Four Topic Sections (3 Stories Each, Clean Rounded Cards) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-      <!-- Geopolitics -->
-      <div>
-        <div class="flex items-baseline justify-between mb-5 pb-2 border-b border-[#DCE4EC]">
-          <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Geopolitics</h2>
-          <a href="category.html?cat=geopolitics" class="text-xs font-bold text-[#B63A3A] hover:underline">
+    <!-- 3. Breaking Briefings Strip -->
+    <section aria-label="Breaking Briefings" class="sd-glass-surface-band border-b border-[#DFDDD4] py-10 sm:py-12">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex items-baseline justify-between mb-6 pb-2.5 border-b border-[#C9A227]">
+          <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#0A0A0A]">Breaking Briefings</h2>
+          <a href="category.html" class="text-xs font-bold uppercase tracking-wider text-[#85660D] hover:underline py-1">
             See All &rarr;
           </a>
         </div>
-        <div id="topic-geopolitics" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div id="breaking-briefings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7"></div>
+      </div>
+    </section>
+
+    <!-- 4. Large Featured Story (Smoked-Glass Hero Band) -->
+    <section aria-label="Featured Story" class="sd-glass-hero-band text-white py-12 sm:py-16 border-b-2 border-[#C9A227]">
+      <div id="hero-story" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12"></div>
+    </section>
+
+    <!-- 5. Latest Analysis Grid -->
+    <section aria-label="Latest Analysis" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+      <div class="flex items-baseline justify-between mb-7 pb-2.5 border-b-2 border-[#0A0A0A]">
+        <h2 class="font-serif-editorial text-2xl sm:text-[1.75rem] font-bold text-[#0A0A0A]">Latest Analysis</h2>
+        <a href="category.html" class="text-xs font-bold uppercase tracking-wider text-[#85660D] hover:underline py-1">
+          See All &rarr;
+        </a>
+      </div>
+      <div id="latest-analysis-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- 6. Editor's Pick + Strategic Index -->
+    <section aria-label="Editor's Pick and Strategic Index" class="sd-glass-surface-band border-y border-[#DFDDD4] py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Editor's Pick -->
+          <div class="lg:col-span-6 sd-box-3d-static editorial-rule-gold p-7 sm:p-8">
+            <div class="flex items-baseline justify-between mb-6 pb-2.5 border-b border-[#DFDDD4]">
+              <h2 class="font-serif-editorial text-2xl font-bold text-[#0A0A0A]">Editor&rsquo;s Pick</h2>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#85660D]">Selected by Glodi</span>
+            </div>
+            <div id="editors-pick-list"></div>
+          </div>
+
+          <!-- Strategic Index Table -->
+          <div class="lg:col-span-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-serif-editorial text-2xl font-bold text-[#0A0A0A]">Strategic Index</h2>
+              <div class="flex items-center gap-2">
+                <button
+                  id="indicator-prev"
+                  type="button"
+                  aria-label="Previous indicator table"
+                  class="min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-sm border border-[#D8D4C8] bg-white text-[#0A0A0A] hover:border-[#C9A227] text-xs font-bold shadow-sm"
+                >
+                  &larr;
+                </button>
+                <button
+                  id="indicator-next"
+                  type="button"
+                  aria-label="Next indicator table"
+                  class="min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-sm border border-[#D8D4C8] bg-white text-[#0A0A0A] hover:border-[#C9A227] text-xs font-bold shadow-sm"
+                >
+                  &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="sd-box-3d-static overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-[#DFDDD4] flex items-center justify-between bg-white">
+                <span id="indicator-label" class="text-sm font-bold text-[#0A0A0A]">Strategic Corridors</span>
+                <span class="text-[11px] font-bold text-[#85660D] uppercase tracking-wider">Data Desk</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table id="strategic-index-table" class="w-full border-collapse"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Four Editorial Desk Sections -->
+    <section aria-label="Editorial Desks" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 space-y-16">
+      <!-- Geopolitics -->
+      <div>
+        <div class="flex items-baseline justify-between mb-6 pb-2.5 border-b border-[#C9A227]">
+          <h2 class="font-serif-editorial text-2xl font-bold text-[#0A0A0A]">Geopolitics</h2>
+          <a href="category.html?cat=geopolitics" class="text-xs font-bold uppercase tracking-wider text-[#85660D] hover:underline py-1">
+            See All &rarr;
+          </a>
+        </div>
+        <div id="topic-geopolitics" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
       </div>
 
       <!-- Economics -->
       <div>
-        <div class="flex items-baseline justify-between mb-5 pb-2 border-b border-[#DCE4EC]">
-          <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Economics</h2>
-          <a href="category.html?cat=economics" class="text-xs font-bold text-[#B63A3A] hover:underline">
+        <div class="flex items-baseline justify-between mb-6 pb-2.5 border-b border-[#C9A227]">
+          <h2 class="font-serif-editorial text-2xl font-bold text-[#0A0A0A]">Economics</h2>
+          <a href="category.html?cat=economics" class="text-xs font-bold uppercase tracking-wider text-[#85660D] hover:underline py-1">
             See All &rarr;
           </a>
         </div>
-        <div id="topic-economics" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div id="topic-economics" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
       </div>
 
       <!-- Defence & Security -->
       <div>
-        <div class="flex items-baseline justify-between mb-5 pb-2 border-b border-[#DCE4EC]">
-          <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Defence &amp; Security</h2>
-          <a href="category.html?cat=defence" class="text-xs font-bold text-[#B63A3A] hover:underline">
+        <div class="flex items-baseline justify-between mb-6 pb-2.5 border-b border-[#C9A227]">
+          <h2 class="font-serif-editorial text-2xl font-bold text-[#0A0A0A]">Defence &amp; Security</h2>
+          <a href="category.html?cat=defence" class="text-xs font-bold uppercase tracking-wider text-[#85660D] hover:underline py-1">
             See All &rarr;
           </a>
         </div>
-        <div id="topic-defence" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div id="topic-defence" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
       </div>
 
       <!-- Diplomacy & Foreign Policy -->
       <div>
-        <div class="flex items-baseline justify-between mb-5 pb-2 border-b border-[#DCE4EC]">
-          <h2 class="font-serif-editorial text-2xl font-bold text-[#12213A]">Diplomacy &amp; Foreign Policy</h2>
-          <a href="category.html?cat=diplomacy" class="text-xs font-bold text-[#B63A3A] hover:underline">
+        <div class="flex items-baseline justify-between mb-6 pb-2.5 border-b border-[#C9A227]">
+          <h2 class="font-serif-editorial text-2xl font-bold text-[#0A0A0A]">Diplomacy &amp; Foreign Policy</h2>
+          <a href="category.html?cat=diplomacy" class="text-xs font-bold uppercase tracking-wider text-[#85660D] hover:underline py-1">
             See All &rarr;
           </a>
         </div>
-        <div id="topic-diplomacy" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div id="topic-diplomacy" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
       </div>
     </section>
 
-    <!-- 6. Full-Width Dark Rounded Newsletter Banner (Bottom Reference Feature) -->
-    <section id="subscribe-banner" aria-label="Newsletter Subscription" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-2">
-      <div class="relative bg-[#12213A] text-white rounded-2xl overflow-hidden p-8 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 relative z-10">
-          <span class="inline-block text-[11px] font-bold uppercase tracking-widest bg-[#B63A3A] text-white px-2.5 py-1 rounded-sm mb-3">
-            Morning Dispatch &middot; 07:00 Brief
-          </span>
-          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-white leading-tight mb-3">
-            Subscribe to the Desk
-          </h2>
-          <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-xl">
-            Concise daily intelligence on sovereign debt, diplomatic treaties, and maritime corridors—edited by Glodi and our specialist desk correspondents.
-          </p>
-        </div>
+    <!-- 8. Newsletter Banner -->
+    <section id="subscribe-banner" aria-label="Newsletter Subscription" class="sd-glass-surface-band border-t border-[#DFDDD4] py-12 sm:py-14">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="sd-box-3d-dark text-white p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest bg-[#C9A227] text-[#0A0A0A] px-2.5 py-0.5 rounded-sm mb-3">
+              Morning Dispatch &middot; 07:00 Brief
+            </span>
+            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-white leading-tight mb-2">
+              Subscribe to the Desk
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-xl">
+              Concise daily intelligence on sovereign debt, diplomatic treaties, and maritime corridors—edited by Glodi and our specialist desk correspondents.
+            </p>
+          </div>
 
-        <div class="lg:col-span-5 relative z-10">
-          <form class="js-newsletter-form space-y-2.5" data-dark="true" novalidate>
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <label for="home-newsletter-email" class="sr-only">Email address</label>
-              <input
-                id="home-newsletter-email"
-                type="email"
-                required
-                placeholder="Enter your email address"
-                class="flex-1 px-4 py-3 text-sm text-[#1F2937] bg-white rounded-full border border-transparent focus:border-[#B63A3A]"
-              >
-              <button
-                type="submit"
-                class="bg-[#B63A3A] hover:bg-[#992D2D] text-white text-sm font-bold px-6 py-3 rounded-full transition-colors whitespace-nowrap"
-              >
-                Subscribe &rarr;
-              </button>
-            </div>
-            <p class="js-newsletter-feedback hidden text-xs font-medium pl-2" role="status" aria-live="polite"></p>
-          </form>
+          <div class="lg:col-span-5">
+            <form class="js-newsletter-form space-y-2.5" data-dark="true" novalidate>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <label for="home-newsletter-email" class="sr-only">Email address</label>
+                <input
+                  id="home-newsletter-email"
+                  type="email"
+                  required
+                  placeholder="Enter your email address"
+                  class="flex-1 min-h-[44px] px-4 py-2.5 text-sm text-[#141414] bg-white rounded-sm border border-[#DFDDD4] focus:border-[#C9A227]"
+                >
+                <button
+                  type="submit"
+                  class="min-h-[44px] bg-[#C9A227] hover:bg-[#D4AF37] text-[#0A0A0A] text-sm font-bold px-6 py-2.5 rounded-sm transition-colors whitespace-nowrap"
+                >
+                  Subscribe &rarr;
+                </button>
+              </div>
+              <p class="js-newsletter-feedback hidden text-xs font-medium pt-1" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-[#12213A] text-gray-300 border-t-4 border-[#B63A3A]">
+  <!-- 9. Black Footer with Gold Accent & Real Placeholder Social Links -->
+  <footer class="bg-[#0A0A0A] text-gray-300 border-t-2 border-[#C9A227]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
         <div class="md:col-span-5">
-          <span class="font-serif-editorial text-2xl font-bold text-white tracking-tight">THE STRATEGIC DESK</span>
+          <a href="index.html" class="inline-flex items-center gap-3">
+            <img src="assets/logo.svg" alt="The Strategic Desk logo" class="w-9 h-9 shrink-0">
+            <span class="font-serif-editorial text-xl font-bold text-white tracking-tight">THE STRATEGIC DESK</span>
+          </a>
           <p class="text-sm text-gray-300 mt-3 leading-relaxed max-w-md">
-            An independent startup publication dedicated to measured geopolitical analysis, international economics, defence posture, and diplomatic statecraft.
+            An independent publication dedicated to measured geopolitical analysis, international economics, defence posture, and diplomatic statecraft.
           </p>
         </div>
 
         <div class="md:col-span-3">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Desks</h3>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-[#C9A227] mb-3">Desks</h3>
           <ul class="space-y-2 text-sm">
-            <li><a href="category.html?cat=geopolitics" class="hover:text-white hover:underline">Geopolitics</a></li>
-            <li><a href="category.html?cat=economics" class="hover:text-white hover:underline">Economics</a></li>
-            <li><a href="category.html?cat=defence" class="hover:text-white hover:underline">Defence &amp; Security</a></li>
-            <li><a href="category.html?cat=diplomacy" class="hover:text-white hover:underline">Diplomacy &amp; Foreign Policy</a></li>
+            <li><a href="category.html?cat=geopolitics" class="hover:text-[#C9A227]">Geopolitics</a></li>
+            <li><a href="category.html?cat=economics" class="hover:text-[#C9A227]">Economics</a></li>
+            <li><a href="category.html?cat=defence" class="hover:text-[#C9A227]">Defence &amp; Security</a></li>
+            <li><a href="category.html?cat=diplomacy" class="hover:text-[#C9A227]">Diplomacy &amp; Foreign Policy</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-2">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Publication</h3>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-[#C9A227] mb-3">Publication</h3>
           <ul class="space-y-2 text-sm">
-            <li><a href="team.html" class="hover:text-white hover:underline">Our Team</a></li>
-            <li><a href="about.html" class="hover:text-white hover:underline">About Us</a></li>
-            <li><a href="publish.html" class="hover:text-white hover:underline">+ Add News</a></li>
-            <li><a href="article.html" class="hover:text-white hover:underline">Featured Briefing</a></li>
+            <li><a href="team.html" class="hover:text-[#C9A227]">Our Team</a></li>
+            <li><a href="about.html" class="hover:text-[#C9A227]">About Us</a></li>
+            <li><a href="publish.html" class="hover:text-[#C9A227]">Publish Demo</a></li>
+            <li><a href="article.html" class="hover:text-[#C9A227]">Featured Briefing</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-2">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Follow</h3>
-          <div class="flex items-center gap-3">
-            <a href="#subscribe-banner" aria-label="The Strategic Desk on Instagram" class="p-2 bg-white/10 hover:bg-[#B63A3A] text-white rounded-md transition-colors">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-[#C9A227] mb-3">Follow</h3>
+          <div class="flex items-center gap-2.5">
+            <a href="https://www.instagram.com/thestrategicdesk/" target="_blank" rel="noopener noreferrer" aria-label="The Strategic Desk on Instagram" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center bg-[#171717] border border-[#C9A227]/40 hover:bg-[#C9A227] text-white hover:text-[#0A0A0A] rounded-sm transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
               </svg>
             </a>
-            <a href="#subscribe-banner" aria-label="The Strategic Desk on LinkedIn" class="p-2 bg-white/10 hover:bg-[#B63A3A] text-white rounded-md transition-colors">
+            <a href="https://www.linkedin.com/company/the-strategic-desk/" target="_blank" rel="noopener noreferrer" aria-label="The Strategic Desk on LinkedIn" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center bg-[#171717] border border-[#C9A227]/40 hover:bg-[#C9A227] text-white hover:text-[#0A0A0A] rounded-sm transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.65 8.65 22 11.1 22 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4V9Z"/>
               </svg>
             </a>
-            <a href="#subscribe-banner" aria-label="The Strategic Desk on Substack" class="p-2 bg-white/10 hover:bg-[#B63A3A] text-white rounded-md transition-colors">
+            <a href="https://thestrategicdesk.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="The Strategic Desk on Substack" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center bg-[#171717] border border-[#C9A227]/40 hover:bg-[#C9A227] text-white hover:text-[#0A0A0A] rounded-sm transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22.539 8.242H1.46V5.406h21.08v2.836ZM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46ZM22.54 0H1.46v2.836h21.08V0Z"/>
               </svg>
