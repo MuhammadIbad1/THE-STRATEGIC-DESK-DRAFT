@@ -9,8 +9,10 @@
     { title: 'Why Sovereign Debt Restructuring Needs a Post-Bretton Woods Charter', desk: 'Economics & Trade', url: 'article.html?id=art-2', author: 'Glodi', date: '28 Nov 2026' },
     { title: 'Undersea Cables and the New Grammar of Hybrid Deterrence', desk: 'Defence & Security', url: 'article.html?id=art-3', author: 'Sana Tareen', date: '26 Nov 2026' },
     { title: 'A Quiet Realignment in the North Sea Energy Compact', desk: 'Energy & Resources', url: 'article.html?id=art-4', author: 'Senior Sub-Editor', date: '25 Nov 2026' },
+    { title: 'Diplomatic Architecture and Foreign Policy Briefings', desk: 'Diplomacy & Foreign Policy', url: 'diplomacy-foreign-policy.html', author: 'Hayat Nazia', date: 'Desk' },
     { title: 'Geopolitical Research Reports', desk: 'Research', url: 'research.html', author: 'The Strategic Desk', date: 'Archive' },
     { title: 'Contributors Desk — Leadership & Writers', desk: 'Contributors Desk', url: 'our-team.html', author: 'The Strategic Desk', date: 'Directory' },
+    { title: 'Editorial Policy & Standards', desk: 'Policy', url: 'editorial-policy.html', author: 'The Strategic Desk', date: 'Policy' },
   ];
 
   if (window.TSDStore) {
@@ -105,6 +107,7 @@
   const mobOpen = document.getElementById('js-mobile-menu-open');
   const mobClose = document.getElementById('js-mobile-menu-close');
   const mobMenu = document.getElementById('js-mobile-menu');
+  const tabMore = document.getElementById('js-tab-more');
   function setMob(open) {
     if (!mobMenu) return;
     mobMenu.classList.toggle('hidden', !open);
@@ -115,6 +118,7 @@
     if (!open && mobOpen) mobOpen.focus();
   }
   if (mobOpen) mobOpen.addEventListener('click', () => setMob(true));
+  if (tabMore) tabMore.addEventListener('click', () => setMob(true));
   if (mobClose) mobClose.addEventListener('click', () => setMob(false));
 
   /* 4. Search Overlay */
@@ -163,7 +167,57 @@
   if (searchClose) searchClose.addEventListener('click', () => setSearch(false));
   if (searchInput) searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
   const searchForm = document.getElementById('js-search-form');
-  if (searchForm) searchForm.addEventListener('submit', (e) => { e.preventDefault(); renderSearch(searchInput.value); });
+  if (searchForm) {
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = searchInput ? searchInput.value.trim() : '';
+      if (q) window.location.href = 'search.html?q=' + encodeURIComponent(q);
+      else renderSearch('');
+    });
+  }
+
+  /* 4b. Dedicated Search Page */
+  const searchPageInput = document.getElementById('js-search-page-input');
+  const searchPageResults = document.getElementById('js-search-page-results');
+  const searchPageCount = document.getElementById('js-search-page-count');
+  const searchPageForm = document.getElementById('js-search-page-form');
+  function renderSearchPage(q) {
+    if (!searchPageResults) return;
+    const term = (q || '').trim().toLowerCase();
+    const list = term
+      ? SEARCH_INDEX.filter((i) => i.title.toLowerCase().includes(term) || i.desk.toLowerCase().includes(term) || i.author.toLowerCase().includes(term))
+      : SEARCH_INDEX;
+    if (searchPageCount) {
+      searchPageCount.textContent = term
+        ? `${list.length} dispatch${list.length === 1 ? '' : 'es'} matching "${q.trim()}"`
+        : `Showing ${list.length} indexed dispatches & sections`;
+    }
+    if (!list.length) {
+      searchPageResults.innerHTML = '<div class="bg-paper border border-hairline p-8 text-center text-sm text-slate">No matching articles found. Try searching by region, topic, or contributor name.</div>';
+      return;
+    }
+    searchPageResults.innerHTML = list.map((item) => `
+      <a href="${item.url}" class="block bg-paper border border-hairline p-5 hover:border-gold transition-colors">
+        <div class="flex items-center justify-between text-[11px] mb-1.5">
+          <span class="tsd-category">${item.desk}</span>
+          <span class="text-slate">${item.date}</span>
+        </div>
+        <h2 class="font-serif font-bold text-lg text-obsidian">${item.title}</h2>
+        <p class="mt-1 text-xs text-slate">By ${item.author}</p>
+      </a>`).join('');
+  }
+  if (searchPageResults) {
+    const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+    if (searchPageInput && initialQ) searchPageInput.value = initialQ;
+    renderSearchPage(initialQ);
+    if (searchPageForm) {
+      searchPageForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderSearchPage(searchPageInput ? searchPageInput.value : '');
+      });
+    }
+    if (searchPageInput) searchPageInput.addEventListener('input', (e) => renderSearchPage(e.target.value));
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -290,8 +344,84 @@
   if (inline404Form && inline404Input) {
     inline404Form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (searchInput) searchInput.value = inline404Input.value;
-      setSearch(true, inline404Input);
+      const q = inline404Input.value.trim();
+      if (q) window.location.href = 'search.html?q=' + encodeURIComponent(q);
+      else setSearch(true, inline404Input);
     });
   }
+
+  /* 11. Cookie Consent Banner & Preferences (Google Consent Mode v2) */
+  const cookieBanner = document.getElementById('js-cookie-banner');
+  const cookieModal = document.getElementById('js-cookie-modal');
+  const chkAnalytics = document.getElementById('js-consent-analytics');
+  const chkMarketing = document.getElementById('js-consent-marketing');
+  const CONSENT_COOKIE = 'tsd_consent';
+
+  function readConsentCookie() {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + CONSENT_COOKIE + '=([^;]*)'));
+    if (match) {
+      try { return JSON.parse(decodeURIComponent(match[1])); } catch (_) {}
+    }
+    try {
+      const saved = localStorage.getItem(CONSENT_COOKIE);
+      if (saved) return JSON.parse(saved);
+    } catch (_) {}
+    return null;
+  }
+
+  function applyGoogleConsent(prefs) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('consent', 'update', {
+      analytics_storage: prefs.analytics ? 'granted' : 'denied',
+      ad_storage: prefs.marketing ? 'granted' : 'denied',
+      ad_user_data: prefs.marketing ? 'granted' : 'denied',
+      ad_personalization: prefs.marketing ? 'granted' : 'denied',
+    });
+  }
+
+  function saveConsent(analytics, marketing) {
+    const payload = { necessary: true, analytics: !!analytics, marketing: !!marketing, updatedAt: new Date().toISOString() };
+    const encoded = encodeURIComponent(JSON.stringify(payload));
+    const maxAge = 60 * 60 * 24 * 180;
+    document.cookie = `${CONSENT_COOKIE}=${encoded}; path=/; max-age=${maxAge}; SameSite=Lax`;
+    try { localStorage.setItem(CONSENT_COOKIE, JSON.stringify(payload)); } catch (_) {}
+    applyGoogleConsent(payload);
+    if (cookieBanner) cookieBanner.classList.add('hidden');
+    if (cookieModal) {
+      cookieModal.classList.add('hidden');
+      cookieModal.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function openConsentModal() {
+    const current = readConsentCookie() || { analytics: false, marketing: false };
+    if (chkAnalytics) chkAnalytics.checked = !!current.analytics;
+    if (chkMarketing) chkMarketing.checked = !!current.marketing;
+    if (cookieModal) {
+      cookieModal.classList.remove('hidden');
+      cookieModal.setAttribute('aria-hidden', 'false');
+    }
+  }
+
+  if (cookieBanner) {
+    const existing = readConsentCookie();
+    if (!existing) cookieBanner.classList.remove('hidden');
+    else applyGoogleConsent(existing);
+  }
+
+  document.getElementById('js-consent-accept')?.addEventListener('click', () => saveConsent(true, true));
+  document.getElementById('js-consent-reject')?.addEventListener('click', () => saveConsent(false, false));
+  document.getElementById('js-consent-prefs-open')?.addEventListener('click', openConsentModal);
+  document.getElementById('js-cookie-modal-close')?.addEventListener('click', () => {
+    if (cookieModal) {
+      cookieModal.classList.add('hidden');
+      cookieModal.setAttribute('aria-hidden', 'true');
+    }
+  });
+  document.getElementById('js-cookie-save-prefs')?.addEventListener('click', () => {
+    saveConsent(chkAnalytics?.checked, chkMarketing?.checked);
+  });
+  document.querySelectorAll('.js-open-cookie-settings').forEach((btn) => {
+    btn.addEventListener('click', openConsentModal);
+  });
 })();
