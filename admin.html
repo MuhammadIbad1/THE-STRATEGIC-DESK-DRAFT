@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — The Strategic Desk</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>try{if(localStorage.getItem('tsd-theme')==='dark'||(!localStorage.getItem('tsd-theme')&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}</script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen">
+
+  <!-- Access Gate if Signed Out -->
+  <div id="js-admin-gate" class="hidden min-h-screen flex items-center justify-center p-6">
+    <div class="bg-paper border border-hairline rounded-lg p-8 max-w-md w-full text-center">
+      <p class="tsd-category mb-2">Admin Panel</p>
+      <h1 class="font-serif font-bold text-2xl text-obsidian">Sign in required</h1>
+      <p class="mt-2 text-sm text-slate">Please sign in with an authorised editorial account.</p>
+      <a href="admin-login.html" class="tsd-btn-gold mt-6 w-full">Go to Sign in</a>
+    </div>
+  </div>
+
+  <!-- Admin App Shell -->
+  <div id="js-admin-app" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Top Header Bar -->
+    <header class="lg:hidden bg-obsidian text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 border-b border-neutral-800">
+      <div class="flex items-center gap-3">
+        <button type="button" id="js-sidebar-open" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full border border-neutral-700 text-white hover:text-gold" aria-label="Open admin menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <img src="assets/images/logo.jpg" alt="The Strategic Desk" width="36" height="36" class="w-9 h-9 rounded-full object-cover border border-gold/40 shrink-0">
+        <div>
+          <span class="font-serif font-bold text-base text-gold block leading-none">The Strategic Desk</span>
+          <span class="text-[10px] uppercase tracking-[0.16em] text-neutral-400">Admin Panel</span>
+        </div>
+      </div>
+      <button type="button" class="js-go-new-article tsd-btn-gold text-xs px-3 min-h-[40px]">+ New article</button>
+    </header>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="js-sidebar-backdrop" class="hidden fixed inset-0 bg-black/60 z-40 lg:hidden"></div>
+
+    <!-- Left Black Sidebar -->
+    <aside id="js-admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-obsidian text-white flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-200">
+      <div>
+        <div class="flex items-center justify-between mb-8 pt-1">
+          <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+            <img src="assets/images/logo.jpg" alt="The Strategic Desk" width="40" height="40" class="w-10 h-10 rounded-full object-cover border border-gold/40 shrink-0">
+            <span class="min-w-0">
+              <span class="font-serif font-bold text-[17px] text-gold block leading-tight truncate">The Strategic Desk</span>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">Admin Panel</span>
+            </span>
+          </a>
+          <button type="button" id="js-sidebar-close" class="lg:hidden min-w-[40px] min-h-[40px] text-neutral-400 hover:text-white" aria-label="Close sidebar">&times;</button>
+        </div>
+
+        <nav aria-label="Admin navigation" class="space-y-1.5">
+          <button type="button" class="js-nav-tab w-full flex items-center gap-3 px-3.5 min-h-[44px] rounded-md text-sm font-medium bg-gold text-obsidian font-semibold transition-colors" data-tab="dashboard">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5Z"/></svg>
+            Dashboard
+          </button>
+          <button type="button" class="js-nav-tab w-full flex items-center gap-3 px-3.5 min-h-[44px] rounded-md text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors" data-tab="articles">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            Articles
+          </button>
+          <button type="button" class="js-nav-tab w-full flex items-center gap-3 px-3.5 min-h-[44px] rounded-md text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors" data-tab="new-article">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            New article
+          </button>
+          <button type="button" class="js-nav-tab w-full flex items-center gap-3 px-3.5 min-h-[44px] rounded-md text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors" data-tab="team">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            Team page
+          </button>
+          <button type="button" class="js-nav-tab w-full flex items-center gap-3 px-3.5 min-h-[44px] rounded-md text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors" data-tab="users">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            Users
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom User Card + Sign Out -->
+      <div class="pt-5 border-t border-neutral-800 space-y-4">
+        <div class="flex items-center gap-3">
+          <span id="js-user-avatar" class="w-9 h-9 rounded-full bg-gold text-obsidian font-bold text-sm flex items-center justify-center shrink-0">G</span>
+          <div class="min-w-0">
+            <p id="js-user-name" class="text-sm font-semibold text-white truncate">Glodi</p>
+            <p id="js-user-role" class="text-xs text-neutral-400 truncate">Founder</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <button type="button" id="js-signout-btn" class="text-gold hover:underline font-semibold min-h-[36px]">Sign out</button>
+          <div class="flex items-center gap-2">
+            <a href="index.html" class="text-neutral-400 hover:text-white">View site</a>
+            <button type="button" class="js-theme-toggle text-neutral-400 hover:text-gold p-1.5" aria-label="Toggle theme">
+              <svg class="js-icon-sun hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+              <svg class="js-icon-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Content Area -->
+    <main class="flex-1 px-4 py-6 md:px-10 md:py-8 overflow-x-hidden">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+        <h1 id="js-page-heading" class="font-serif font-bold text-[28px] md:text-[32px] text-obsidian">Dashboard</h1>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="js-demo-data-btn" class="tsd-btn-outline rounded-full text-xs px-4 min-h-[38px]">Demo data</button>
+          <button type="button" class="js-go-new-article tsd-btn-gold text-xs px-4 min-h-[40px]">+ New article</button>
+        </div>
+      </div>
+
+      <!-- Toast Message -->
+      <div id="js-toast" class="hidden mb-6 px-4 py-3 rounded-md bg-obsidian text-white border-l-4 border-gold text-sm flex items-center justify-between gap-4" role="status">
+        <span id="js-toast-msg"></span>
+        <button type="button" id="js-toast-hide" class="text-gold text-xs font-bold uppercase">Close</button>
+      </div>
+
+      <!-- =================================================================
+           TAB 1: DASHBOARD (Page 2)
+           ================================================================= -->
+      <section id="tab-dashboard" class="js-tab-panel space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-paper border border-hairline rounded-lg p-5">
+            <p class="text-xs text-slate">Published</p>
+            <p id="stat-published" class="mt-2 font-serif font-bold text-3xl text-obsidian">0</p>
+          </div>
+          <div class="bg-paper border border-hairline rounded-lg p-5">
+            <p class="text-xs text-slate">Drafts</p>
+            <p id="stat-drafts" class="mt-2 font-serif font-bold text-3xl text-obsidian">0</p>
+          </div>
+          <div class="bg-paper border border-hairline rounded-lg p-5">
+            <p class="text-xs text-slate">Scheduled</p>
+            <p id="stat-scheduled" class="mt-2 font-serif font-bold text-3xl text-obsidian">0</p>
+          </div>
+          <div class="bg-paper border border-hairline rounded-lg p-5">
+            <p class="text-xs text-slate">Team members</p>
+            <p id="stat-team" class="mt-2 font-serif font-bold text-3xl text-obsidian">0</p>
+          </div>
+        </div>
+
+        <div class="bg-paper border border-hairline rounded-lg p-5 md:p-6">
+          <h2 class="text-sm font-bold text-obsidian pb-3 border-b border-hairline">Recent articles</h2>
+          <div id="js-recent-articles" class="divide-y divide-hairline"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: ARTICLES (Page 3)
+           ================================================================= -->
+      <section id="tab-articles" class="js-tab-panel hidden">
+        <div class="bg-paper border border-hairline rounded-lg p-5 md:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-hairline">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="js-art-filter tsd-pill is-active text-xs" data-status="all">All (<span id="cnt-all">0</span>)</button>
+              <button type="button" class="js-art-filter tsd-pill text-xs" data-status="Published">Published (<span id="cnt-pub">0</span>)</button>
+              <button type="button" class="js-art-filter tsd-pill text-xs" data-status="Draft">Drafts (<span id="cnt-drf">0</span>)</button>
+            </div>
+            <input id="js-art-search" type="search" placeholder="Search articles" class="w-full md:w-64 min-h-[40px] px-3.5 rounded-md bg-paper border border-hairline text-sm text-obsidian placeholder-slate focus:border-gold focus:outline-none">
+          </div>
+
+          <div class="overflow-x-auto mt-2">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="text-[11px] font-semibold uppercase tracking-wider text-slate border-b border-hairline">
+                  <th class="py-3 pr-4">Title</th>
+                  <th class="py-3 pr-4">Desk</th>
+                  <th class="py-3 pr-4">Author</th>
+                  <th class="py-3 pr-4">Status</th>
+                  <th class="py-3 pr-4">Date</th>
+                  <th class="py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="js-articles-tbody" class="divide-y divide-hairline text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: NEW ARTICLE (Page 4)
+           ================================================================= -->
+      <section id="tab-new-article" class="js-tab-panel hidden">
+        <form id="js-editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" novalidate>
+          <input type="hidden" id="ed-id" value="">
+
+          <!-- Left Editor Column -->
+          <div class="lg:col-span-8 bg-paper border border-hairline rounded-lg p-5 md:p-6 space-y-5">
+            <div>
+              <label for="ed-title" class="block text-xs font-semibold text-charcoal mb-1.5">Headline</label>
+              <input id="ed-title" type="text" required placeholder="Article headline goes here" class="w-full min-h-[48px] px-3.5 rounded-md bg-paper border border-hairline font-serif font-bold text-xl text-obsidian placeholder-slate focus:border-gold focus:outline-none">
+            </div>
+
+            <div>
+              <label for="ed-standfirst" class="block text-xs font-semibold text-charcoal mb-1.5">Standfirst (short summary)</label>
+              <textarea id="ed-standfirst" rows="2" required placeholder="One or two lines that sit under the headline." class="w-full p-3.5 rounded-md bg-paper border border-hairline text-sm text-obsidian placeholder-slate focus:border-gold focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label for="ed-body" class="block text-xs font-semibold text-charcoal mb-1.5">Article body</label>
+              <div class="border border-hairline rounded-md overflow-hidden">
+                <div class="bg-cream px-3 py-2 border-b border-hairline flex flex-wrap items-center gap-2 text-xs font-semibold text-charcoal">
+                  <button type="button" class="js-fmt-btn px-2.5 py-1 rounded hover:bg-paper font-bold" data-fmt="bold">B</button>
+                  <button type="button" class="js-fmt-btn px-2.5 py-1 rounded hover:bg-paper italic font-serif" data-fmt="italic">I</button>
+                  <button type="button" class="js-fmt-btn px-2.5 py-1 rounded hover:bg-paper" data-fmt="h2">H2</button>
+                  <button type="button" class="js-fmt-btn px-2.5 py-1 rounded hover:bg-paper" data-fmt="quote">Quote</button>
+                  <button type="button" class="js-fmt-btn px-2.5 py-1 rounded hover:bg-paper" data-fmt="link">Link</button>
+                  <button type="button" class="js-fmt-btn px-2.5 py-1 rounded hover:bg-paper" data-fmt="img">Insert image</button>
+                </div>
+                <textarea id="ed-body" rows="12" placeholder="Write or paste the article here..." class="w-full p-4 bg-paper text-sm text-obsidian placeholder-slate focus:outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Publish Sidebar -->
+          <div class="lg:col-span-4 space-y-5">
+            <!-- Publish Card -->
+            <div class="bg-paper border border-hairline rounded-lg p-5 space-y-4">
+              <h3 class="text-sm font-bold text-obsidian">Publish</h3>
+              <div>
+                <label for="ed-status" class="block text-xs text-slate mb-1">Status</label>
+                <select id="ed-status" class="w-full min-h-[42px] px-3 rounded-md bg-paper border border-hairline text-sm text-obsidian">
+                  <option value="Draft">Draft</option>
+                  <option value="Published">Published</option>
+                  <option value="Scheduled">Scheduled</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="js-save-draft" class="tsd-btn-outline text-xs">Save draft</button>
+                <button type="submit" class="tsd-btn-gold text-xs">Publish</button>
+              </div>
+            </div>
+
+            <!-- Desk / Author / Tags Card -->
+            <div class="bg-paper border border-hairline rounded-lg p-5 space-y-3.5">
+              <div>
+                <label for="ed-desk" class="block text-xs font-semibold text-charcoal mb-1">Desk</label>
+                <select id="ed-desk" class="w-full min-h-[42px] px-3 rounded-md bg-paper border border-hairline text-sm text-obsidian">
+                  <option value="Geopolitics">Geopolitics</option>
+                  <option value="Economics & Trade">Economics &amp; Trade</option>
+                  <option value="Defence & Security">Defence &amp; Security</option>
+                  <option value="Energy & Resources">Energy &amp; Resources</option>
+                </select>
+              </div>
+              <div>
+                <label for="ed-author" class="block text-xs font-semibold text-charcoal mb-1">Author</label>
+                <select id="ed-author" class="w-full min-h-[42px] px-3 rounded-md bg-paper border border-hairline text-sm text-obsidian">
+                  <option value="Glodi">Glodi (Founder)</option>
+                  <option value="Sana Tareen">Sana Tareen</option>
+                  <option value="Hayat Nazia">Hayat Nazia</option>
+                  <option value="Hafsa Qadri">Hafsa Qadri</option>
+                  <option value="Sarina Tareen">Sarina Tareen</option>
+                  <option value="Muhammad Waseem Idrees">Muhammad Waseem Idrees</option>
+                </select>
+              </div>
+              <div>
+                <label for="ed-tags" class="block text-xs font-semibold text-charcoal mb-1">Tags</label>
+                <input id="ed-tags" type="text" placeholder="e.g. NATO, energy, Gulf" class="w-full min-h-[42px] px-3 rounded-md bg-paper border border-hairline text-sm text-obsidian placeholder-slate">
+              </div>
+            </div>
+
+            <!-- Featured Image Card -->
+            <div class="bg-paper border border-hairline rounded-lg p-5 space-y-3">
+              <h3 class="text-xs font-semibold text-charcoal">Featured image</h3>
+              <label for="ed-image-file" class="block border border-dashed border-gold rounded-md bg-[#FAF6E6] dark:bg-neutral-900 p-5 text-center cursor-pointer hover:border-obsidian transition-colors">
+                <span class="block text-sm text-slate mb-1">&uarr;</span>
+                <span id="js-upload-label" class="text-xs font-medium text-charcoal">Click to upload image</span>
+                <input id="ed-image-file" type="file" accept="image/*" class="sr-only">
+              </label>
+              <input id="ed-image-url" type="url" placeholder="Or paste image URL" class="w-full min-h-[38px] px-3 rounded-md bg-paper border border-hairline text-xs text-obsidian">
+              <div>
+                <label for="ed-caption" class="block text-xs text-slate mb-1">Image caption</label>
+                <input id="ed-caption" type="text" class="w-full min-h-[38px] px-3 rounded-md bg-paper border border-hairline text-xs text-obsidian">
+              </div>
+            </div>
+
+            <!-- Options Card -->
+            <div class="bg-paper border border-hairline rounded-lg p-5 space-y-2.5 text-sm">
+              <label class="flex items-center gap-2.5 cursor-pointer min-h-[36px]">
+                <input id="ed-pick" type="checkbox" class="w-4 h-4 accent-[#C9A227]"> Editor's Pick
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer min-h-[36px]">
+                <input id="ed-breaking" type="checkbox" class="w-4 h-4 accent-[#C9A227]"> Breaking
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer min-h-[36px]">
+                <input id="ed-home" type="checkbox" checked class="w-4 h-4 accent-[#C9A227]"> Show on homepage
+              </label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: TEAM PAGE (Page 5)
+           ================================================================= -->
+      <section id="tab-team" class="js-tab-panel hidden">
+        <div id="js-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </section>
+
+      <!-- =================================================================
+           TAB 5: USERS (Page 6)
+           ================================================================= -->
+      <section id="tab-users" class="js-tab-panel hidden">
+        <div class="bg-paper border border-hairline rounded-lg p-5 md:p-6">
+          <p class="text-sm text-slate pb-4 border-b border-hairline">
+            Everyone listed here signs in to this same panel and can add, edit and delete articles (when access is granted).
+          </p>
+
+          <div class="overflow-x-auto mt-2">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="text-[11px] font-semibold uppercase tracking-wider text-slate border-b border-hairline">
+                  <th class="py-3 pr-4">Name</th>
+                  <th class="py-3 pr-4">Email</th>
+                  <th class="py-3 pr-4">Access</th>
+                  <th class="py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="js-users-tbody" class="divide-y divide-hairline text-sm"></tbody>
+            </table>
+          </div>
+
+          <div class="mt-5">
+            <button type="button" id="js-open-add-user" class="tsd-btn-dark text-xs">+ Add user</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Edit Team Member / Add User -->
+  <div id="js-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-paper border border-hairline rounded-lg p-6 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline">
+        <h3 id="js-modal-title" class="font-serif font-bold text-xl text-obsidian">Edit</h3>
+        <button type="button" id="js-modal-close" class="min-w-[36px] min-h-[36px] text-slate hover:text-obsidian text-xl">&times;</button>
+      </div>
+      <form id="js-modal-form" class="space-y-4"></form>
+    </div>
+  </div>
+
+  <script src="assets/js/admin-store.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const Store = window.TSDStore;
+      const user = Store.getCurrentUser();
+      const gate = document.getElementById('js-admin-gate');
+      const app = document.getElementById('js-admin-app');
+
+      if (!user) { gate.classList.remove('hidden'); return; }
+      app.classList.remove('hidden');
+
+      document.getElementById('js-user-name').textContent = user.name;
+      document.getElementById('js-user-role').textContent = user.role;
+      document.getElementById('js-user-avatar').textContent = user.name.slice(0, 1).toUpperCase();
+
+      // Mobile drawer
+      const sidebar = document.getElementById('js-admin-sidebar');
+      const backdrop = document.getElementById('js-sidebar-backdrop');
+      function setDrawer(open) {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+      document.getElementById('js-sidebar-open').addEventListener('click', () => setDrawer(true));
+      document.getElementById('js-sidebar-close').addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+
+      // Toast
+      const toast = document.getElementById('js-toast');
+      const toastMsg = document.getElementById('js-toast-msg');
+      function showToast(m) { toastMsg.textContent = m; toast.classList.remove('hidden'); }
+      document.getElementById('js-toast-hide').addEventListener('click', () => toast.classList.add('hidden'));
+
+      document.getElementById('js-signout-btn').addEventListener('click', () => {
+        Store.logout();
+        window.location.href = 'admin-login.html';
+      });
+
+      // Tab Switching
+      const TAB_TITLES = {
+        dashboard: 'Dashboard',
+        articles: 'Articles',
+        'new-article': 'New article',
+        team: 'Team page',
+        users: 'Users',
+      };
+      const navTabs = document.querySelectorAll('.js-nav-tab');
+      const panels = document.querySelectorAll('.js-tab-panel');
+      function goTab(name) {
+        document.getElementById('js-page-heading').textContent = TAB_TITLES[name] || 'Dashboard';
+        navTabs.forEach((b) => {
+          const active = b.getAttribute('data-tab') === name;
+          b.classList.toggle('bg-gold', active);
+          b.classList.toggle('text-obsidian', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('text-neutral-300', !active);
+        });
+        panels.forEach((p) => p.classList.toggle('hidden', p.id !== 'tab-' + name));
+        setDrawer(false);
+      }
+      navTabs.forEach((b) => b.addEventListener('click', () => goTab(b.getAttribute('data-tab'))));
+      document.querySelectorAll('.js-go-new-article').forEach((b) => {
+        b.addEventListener('click', () => { resetEditor(); goTab('new-article'); });
+      });
+
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const statusPill = (st) => {
+        if (st === 'Published') return '<span class="tsd-status-published">Published</span>';
+        if (st === 'Scheduled') return '<span class="tsd-status-scheduled">Scheduled</span>';
+        return '<span class="tsd-status-draft">Draft</span>';
+      };
+
+      /* Dashboard Render */
+      function renderDashboard() {
+        const st = Store.getState();
+        document.getElementById('stat-published').textContent = st.articles.filter((a) => a.status === 'Published').length;
+        document.getElementById('stat-drafts').textContent = st.articles.filter((a) => a.status === 'Draft').length;
+        document.getElementById('stat-scheduled').textContent = st.articles.filter((a) => a.status === 'Scheduled').length;
+        document.getElementById('stat-team').textContent = st.teamMembers.length;
+
+        document.getElementById('js-recent-articles').innerHTML = st.articles.slice(0, 5).map((a) => `
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-sm">
+            <span class="sm:col-span-6 font-medium text-obsidian truncate">${esc(a.title)}</span>
+            <span class="sm:col-span-2 text-slate text-xs">${esc(a.desk)}</span>
+            <div class="sm:col-span-2">${statusPill(a.status)}</div>
+            <span class="sm:col-span-2 sm:text-right text-slate text-xs">${esc(a.date)}</span>
+          </div>`).join('');
+      }
+
+      /* Articles Table Render */
+      let artStatusFilter = 'all';
+      const artSearchEl = document.getElementById('js-art-search');
+      function renderArticles() {
+        const all = Store.getState().articles;
+        const pub = all.filter((a) => a.status === 'Published');
+        const drf = all.filter((a) => a.status === 'Draft');
+        document.getElementById('cnt-all').textContent = all.length;
+        document.getElementById('cnt-pub').textContent = pub.length;
+        document.getElementById('cnt-drf').textContent = drf.length;
+
+        const q = (artSearchEl.value || '').trim().toLowerCase();
+        const rows = all.filter((a) => (artStatusFilter === 'all' || a.status === artStatusFilter) && (!q || a.title.toLowerCase().includes(q) || a.desk.toLowerCase().includes(q)));
+
+        document.getElementById('js-articles-tbody').innerHTML = rows.map((a) => `
+          <tr>
+            <td class="py-3.5 pr-4 font-medium text-obsidian max-w-xs truncate">${esc(a.title)}</td>
+            <td class="py-3.5 pr-4 text-slate">${esc(a.desk)}</td>
+            <td class="py-3.5 pr-4 text-slate">${esc(a.author)}</td>
+            <td class="py-3.5 pr-4">${statusPill(a.status)}</td>
+            <td class="py-3.5 pr-4 text-slate text-xs">${esc(a.date)}</td>
+            <td class="py-3.5 text-right whitespace-nowrap space-x-1.5">
+              <button type="button" class="js-edit-art px-3 py-1.5 rounded-md border border-hairline text-xs font-semibold text-obsidian hover:border-obsidian" data-id="${esc(a.id)}">Edit</button>
+              <button type="button" class="js-del-art px-3 py-1.5 rounded-md border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50" data-id="${esc(a.id)}">Delete</button>
+            </td>
+          </tr>`).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate">No matching articles.</td></tr>';
+
+        document.querySelectorAll('.js-edit-art').forEach((b) => b.addEventListener('click', () => {
+          const a = Store.getState().articles.find((x) => x.id === b.getAttribute('data-id'));
+          if (!a) return;
+          document.getElementById('ed-id').value = a.id;
+          document.getElementById('ed-title').value = a.title;
+          document.getElementById('ed-standfirst').value = a.standfirst;
+          document.getElementById('ed-body').value = a.body || '';
+          document.getElementById('ed-status').value = a.status;
+          document.getElementById('ed-desk').value = a.desk;
+          document.getElementById('ed-author').value = a.author;
+          document.getElementById('ed-tags').value = (a.tags || []).join(', ');
+          document.getElementById('ed-image-url').value = a.image || '';
+          document.getElementById('ed-caption').value = a.caption || '';
+          document.getElementById('ed-pick').checked = Boolean(a.editorsPick);
+          document.getElementById('ed-breaking').checked = Boolean(a.breaking);
+          document.getElementById('ed-home').checked = Boolean(a.showOnHomepage);
+          goTab('new-article');
+        }));
+
+        document.querySelectorAll('.js-del-art').forEach((b) => b.addEventListener('click', () => {
+          Store.deleteArticle(b.getAttribute('data-id'));
+          renderArticles(); renderDashboard();
+          showToast('Article deleted.');
+        }));
+      }
+
+      document.querySelectorAll('.js-art-filter').forEach((b) => b.addEventListener('click', () => {
+        artStatusFilter = b.getAttribute('data-status');
+        document.querySelectorAll('.js-art-filter').forEach((x) => x.classList.toggle('is-active', x === b));
+        renderArticles();
+      }));
+      artSearchEl.addEventListener('input', renderArticles);
+
+      /* New / Edit Article Form */
+      const edForm = document.getElementById('js-editor-form');
+      function resetEditor() {
+        edForm.reset();
+        document.getElementById('ed-id').value = '';
+        document.getElementById('ed-home').checked = true;
+        document.getElementById('js-upload-label').textContent = 'Click to upload image';
+      }
+
+      document.getElementById('ed-image-file').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (f) document.getElementById('js-upload-label').textContent = 'Selected: ' + f.name;
+      });
+
+      document.querySelectorAll('.js-fmt-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const ta = document.getElementById('ed-body');
+        const map = { bold: '**bold text**', italic: '*italic text*', h2: '\n## Sub-heading\n', quote: '\n> Pull quote line here.\n', link: '[Source](https://example.com)', img: '\n![Caption](https://picsum.photos/seed/tsd-inline/800/450)\n' };
+        ta.value += (ta.value ? '\n' : '') + (map[btn.getAttribute('data-fmt')] || '');
+        ta.focus();
+      }));
+
+      function submitArticle(overrideStatus) {
+        if (!edForm.checkValidity()) { edForm.reportValidity(); return; }
+        const rec = Store.saveArticle({
+          id: document.getElementById('ed-id').value || undefined,
+          title: document.getElementById('ed-title').value,
+          standfirst: document.getElementById('ed-standfirst').value,
+          body: document.getElementById('ed-body').value,
+          status: overrideStatus || document.getElementById('ed-status').value,
+          desk: document.getElementById('ed-desk').value,
+          author: document.getElementById('ed-author').value,
+          tags: document.getElementById('ed-tags').value,
+          image: document.getElementById('ed-image-url').value,
+          caption: document.getElementById('ed-caption').value,
+          editorsPick: document.getElementById('ed-pick').checked,
+          breaking: document.getElementById('ed-breaking').checked,
+          showOnHomepage: document.getElementById('ed-home').checked,
+        });
+        resetEditor();
+        renderArticles(); renderDashboard();
+        showToast('Article "' + rec.title + '" saved as ' + rec.status + '.');
+        goTab('articles');
+      }
+
+      edForm.addEventListener('submit', (e) => { e.preventDefault(); submitArticle('Published'); });
+      document.getElementById('js-save-draft').addEventListener('click', () => submitArticle('Draft'));
+
+      /* Team Page Render + Modal */
+      const modal = document.getElementById('js-modal');
+      const modalTitle = document.getElementById('js-modal-title');
+      const modalForm = document.getElementById('js-modal-form');
+      document.getElementById('js-modal-close').addEventListener('click', () => modal.classList.add('hidden'));
+
+      function renderTeam() {
+        const members = Store.getState().teamMembers;
+        const grid = document.getElementById('js-team-grid');
+        grid.innerHTML = members.map((m) => `
+          <div class="bg-paper border border-hairline rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-full bg-obsidian text-gold font-serif font-bold text-lg flex items-center justify-center mb-4 overflow-hidden border border-gold/40">
+                ${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" class="w-full h-full object-cover object-top">` : esc(m.initials)}
+              </div>
+              <h3 class="font-bold text-sm text-obsidian">${esc(m.name)}</h3>
+              <p class="text-xs text-slate mt-0.5">${esc(m.role)}</p>
+              <p class="text-xs text-charcoal mt-2 line-clamp-2">${esc(m.bio)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4">
+              <button type="button" class="js-edit-bio tsd-btn-outline min-h-[36px] text-xs px-2" data-id="${esc(m.id)}">Edit bio</button>
+              <button type="button" class="js-edit-photo tsd-btn-outline min-h-[36px] text-xs px-2" data-id="${esc(m.id)}">Photo</button>
+            </div>
+          </div>`).join('') + `
+          <button type="button" id="js-add-member-card" class="border border-dashed border-hairline rounded-lg p-6 min-h-[200px] flex items-center justify-center text-sm font-medium text-slate hover:border-obsidian hover:text-obsidian transition-colors">
+            + Add team member
+          </button>`;
+
+        document.querySelectorAll('.js-edit-bio').forEach((b) => b.addEventListener('click', () => openTeamModal(b.getAttribute('data-id'))));
+        document.querySelectorAll('.js-edit-photo').forEach((b) => b.addEventListener('click', () => openTeamModal(b.getAttribute('data-id'))));
+        document.getElementById('js-add-member-card').addEventListener('click', () => openTeamModal(null));
+      }
+
+      function openTeamModal(id) {
+        const m = id ? Store.getState().teamMembers.find((x) => x.id === id) : { id: '', name: '', role: '', desk: 'Geopolitics', bio: '', photo: '' };
+        modalTitle.textContent = id ? 'Edit team member' : 'Add team member';
+        modalForm.innerHTML = `
+          <div><label class="block text-xs font-semibold mb-1">Name</label><input id="tm-name" required value="${esc(m.name)}" class="w-full min-h-[42px] px-3 rounded-md border border-hairline text-sm"></div>
+          <div><label class="block text-xs font-semibold mb-1">Role / Desk</label><input id="tm-role" required value="${esc(m.role)}" class="w-full min-h-[42px] px-3 rounded-md border border-hairline text-sm"></div>
+          <div><label class="block text-xs font-semibold mb-1">Photo URL (optional)</label><input id="tm-photo" value="${esc(m.photo)}" placeholder="https://..." class="w-full min-h-[42px] px-3 rounded-md border border-hairline text-sm"></div>
+          <div><label class="block text-xs font-semibold mb-1">Short bio</label><textarea id="tm-bio" rows="3" class="w-full p-3 rounded-md border border-hairline text-sm">${esc(m.bio)}</textarea></div>
+          <button type="submit" class="tsd-btn-gold w-full">Save profile</button>`;
+        modal.classList.remove('hidden');
+        modalForm.onsubmit = (e) => {
+          e.preventDefault();
+          Store.saveTeamMember({
+            id: m.id || undefined,
+            initials: m.initials,
+            name: document.getElementById('tm-name').value,
+            role: document.getElementById('tm-role').value,
+            photo: document.getElementById('tm-photo').value,
+            bio: document.getElementById('tm-bio').value,
+          });
+          modal.classList.add('hidden');
+          renderTeam(); renderDashboard();
+          showToast('Team profile updated.');
+        };
+      }
+
+      /* Users Table + Permissions */
+      function renderUsers() {
+        const users = Store.getState().users;
+        document.getElementById('js-users-tbody').innerHTML = users.map((u) => `
+          <tr>
+            <td class="py-3.5 pr-4 font-semibold text-obsidian">${esc(u.name)}</td>
+            <td class="py-3.5 pr-4 text-slate">${esc(u.email)}</td>
+            <td class="py-3.5 pr-4">
+              <button type="button" class="js-toggle-access text-xs font-semibold px-2.5 py-1 rounded-full ${u.canAccessAdmin ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}" data-id="${esc(u.id)}">
+                ${u.canAccessAdmin ? esc(u.access) : 'Revoked (Grant)'}
+              </button>
+            </td>
+            <td class="py-3.5 text-right whitespace-nowrap space-x-1.5">
+              <button type="button" class="js-reset-pw px-3 py-1.5 rounded-md border border-hairline text-xs font-semibold text-obsidian hover:border-obsidian" data-id="${esc(u.id)}">Reset password</button>
+              <button type="button" class="js-rm-user px-3 py-1.5 rounded-md border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50" data-id="${esc(u.id)}">Remove</button>
+            </td>
+          </tr>`).join('');
+
+        document.querySelectorAll('.js-toggle-access').forEach((b) => b.addEventListener('click', () => {
+          const res = Store.toggleUserAccess(b.getAttribute('data-id'));
+          if (!res.ok) { showToast(res.error); return; }
+          renderUsers();
+          showToast((res.user.canAccessAdmin ? 'Granted' : 'Revoked') + ' Admin Panel access for ' + res.user.name + '.');
+        }));
+
+        document.querySelectorAll('.js-reset-pw').forEach((b) => b.addEventListener('click', () => {
+          const u = Store.resetUserPassword(b.getAttribute('data-id'), 'Reset@2026');
+          if (u) showToast('Password for ' + u.name + ' reset to Reset@2026.');
+        }));
+
+        document.querySelectorAll('.js-rm-user').forEach((b) => b.addEventListener('click', () => {
+          const res = Store.removeUser(b.getAttribute('data-id'));
+          if (!res.ok) { showToast(res.error); return; }
+          renderUsers();
+          showToast('User removed.');
+        }));
+      }
+
+      document.getElementById('js-open-add-user').addEventListener('click', () => {
+        modalTitle.textContent = 'Add user & grant permission';
+        modalForm.innerHTML = `
+          <div><label class="block text-xs font-semibold mb-1">Name</label><input id="nu-name" required placeholder="Editor 2" class="w-full min-h-[42px] px-3 rounded-md border border-hairline text-sm"></div>
+          <div><label class="block text-xs font-semibold mb-1">Email</label><input id="nu-email" type="email" required placeholder="editor2@thestrategicdesk.com" class="w-full min-h-[42px] px-3 rounded-md border border-hairline text-sm"></div>
+          <div><label class="block text-xs font-semibold mb-1">Password</label><input id="nu-pass" required value="Editorial@2026" class="w-full min-h-[42px] px-3 rounded-md border border-hairline text-sm"></div>
+          <div><label class="block text-xs font-semibold mb-1">Access level</label><select id="nu-access" class="w-full min-h-[42px] px-3 rounded-md border border-hairline text-sm"><option value="Full access">Full access (Admin Panel)</option><option value="Desk Editor">Desk Editor (Articles only)</option></select></div>
+          <button type="submit" class="tsd-btn-gold w-full">Grant access &amp; save</button>`;
+        modal.classList.remove('hidden');
+        modalForm.onsubmit = (e) => {
+          e.preventDefault();
+          Store.saveUser({
+            name: document.getElementById('nu-name').value,
+            email: document.getElementById('nu-email').value,
+            password: document.getElementById('nu-pass').value,
+            access: document.getElementById('nu-access').value,
+            canAccessAdmin: true,
+          });
+          modal.classList.add('hidden');
+          renderUsers();
+          showToast('Added user with Admin Panel access.');
+        };
+      });
+
+      document.getElementById('js-demo-data-btn').addEventListener('click', () => {
+        Store.resetDemoData();
+        renderDashboard(); renderArticles(); renderTeam(); renderUsers();
+        showToast('Demo data refreshed.');
+      });
+
+      renderDashboard();
+      renderArticles();
+      renderTeam();
+      renderUsers();
+    })();
+  </script>
+</body>
+</html>

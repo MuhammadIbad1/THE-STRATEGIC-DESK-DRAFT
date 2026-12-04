@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Strategic Desk — Geopolitics · Economics · Security · Energy</title>
+  <meta name="description" content="Independent geopolitical analysis and reporting on power, markets, security and energy.">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>try{if(localStorage.getItem('tsd-theme')==='dark'||(!localStorage.getItem('tsd-theme')&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}</script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- GLOBAL HEADER -->
+  <header id="site-header" class="site-header sticky top-0 z-40">
+    <!-- Top Utility Bar -->
+    <div class="utility-bar hidden md:block bg-obsidian text-[11px] text-neutral-400 border-b border-neutral-900">
+      <div class="tsd-container flex items-center justify-between h-9">
+        <time id="js-current-date" datetime="2026-12-02">Wednesday, 2 December 2026</time>
+        <div class="flex items-center gap-4">
+          <span>Independent geopolitical analysis and reporting</span>
+          <a href="admin-login.html" class="js-auth-nav-link text-neutral-300 hover:text-gold font-semibold">Admin Login</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Masthead Row -->
+    <div class="tsd-container py-3.5 md:py-4 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="The Strategic Desk Home">
+        <img src="assets/images/logo.jpg" alt="The Strategic Desk" width="48" height="48" class="w-11 h-11 md:w-12 md:h-12 rounded-full object-cover border border-gold/40 shrink-0">
+        <span>
+          <span class="font-serif font-bold text-[20px] sm:text-[26px] md:text-[30px] leading-none text-gold block">The Strategic Desk</span>
+          <span class="hidden sm:block text-[10px] tracking-[0.26em] uppercase text-neutral-400 mt-1.5">Geopolitics · Economics · Security · Energy</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="js-theme-toggle inline-flex items-center justify-center w-10 h-10 rounded-full border border-neutral-700 text-neutral-300 hover:border-gold hover:text-gold transition-colors" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="js-icon-sun hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="js-icon-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="js-search-open inline-flex items-center justify-center w-10 h-10 rounded-full border border-neutral-700 text-neutral-300 hover:border-gold hover:text-gold transition-colors" aria-label="Open search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a href="subscribe.html" class="hidden md:inline-flex tsd-btn-gold text-xs px-5 min-h-[40px]">Subscribe</a>
+        <button type="button" id="js-mobile-menu-open" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-neutral-700 text-white hover:border-gold hover:text-gold" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Primary Navigation -->
+    <nav class="hidden md:block border-t border-neutral-800 bg-obsidian" aria-label="Primary navigation">
+      <div class="tsd-container">
+        <ul class="flex items-center gap-6 lg:gap-7 overflow-x-auto no-scrollbar">
+          <li><a href="index.html" class="tsd-nav-link is-active" aria-current="page">Home</a></li>
+          <li><a href="geopolitics.html" class="tsd-nav-link">Geopolitics</a></li>
+          <li><a href="economics.html" class="tsd-nav-link">Economics &amp; Trade</a></li>
+          <li><a href="defence-security.html" class="tsd-nav-link">Defence &amp; Security</a></li>
+          <li><a href="energy-resources.html" class="tsd-nav-link">Energy &amp; Resources</a></li>
+          <li><a href="research.html" class="tsd-nav-link">Research</a></li>
+          <li><a href="our-team.html" class="tsd-nav-link">Contributors Desk</a></li>
+          <li><a href="about.html" class="tsd-nav-link">About Us</a></li>
+          <li><a href="contact.html" class="tsd-nav-link">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Quick-Nav Strip (Page 15) -->
+    <nav class="md:hidden border-t border-neutral-800 bg-obsidian px-4 overflow-x-auto no-scrollbar" aria-label="Mobile quick navigation">
+      <ul class="flex items-center gap-5 text-xs">
+        <li><a href="index.html" class="tsd-nav-link is-active text-xs">Home</a></li>
+        <li><a href="geopolitics.html" class="tsd-nav-link text-xs">Geopolitics</a></li>
+        <li><a href="economics.html" class="tsd-nav-link text-xs">Economics</a></li>
+        <li><a href="defence-security.html" class="tsd-nav-link text-xs">Security</a></li>
+        <li><a href="energy-resources.html" class="tsd-nav-link text-xs">Energy</a></li>
+        <li><a href="research.html" class="tsd-nav-link text-xs">Research</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Mobile Full-Screen Menu Overlay -->
+  <div id="js-mobile-menu" class="hidden fixed inset-0 z-50 bg-obsidian text-white flex flex-col justify-between p-6 overflow-y-auto" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <div class="flex items-center justify-between pb-4 border-b border-neutral-800">
+      <span class="flex items-center gap-2.5"><img src="assets/images/logo.jpg" alt="The Strategic Desk" width="36" height="36" class="w-9 h-9 rounded-full object-cover border border-gold/40"><span class="font-serif font-bold text-xl text-gold">The Strategic Desk</span></span>
+      <button type="button" id="js-mobile-menu-close" class="w-11 h-11 rounded-full border border-neutral-700 text-white hover:text-gold inline-flex items-center justify-center" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="my-6">
+      <ul class="divide-y divide-neutral-800 font-serif text-xl">
+        <li><a href="index.html" class="block py-3 text-gold font-bold">Home</a></li>
+        <li><a href="geopolitics.html" class="block py-3 text-white hover:text-gold">Geopolitics</a></li>
+        <li><a href="economics.html" class="block py-3 text-white hover:text-gold">Economics &amp; Trade</a></li>
+        <li><a href="defence-security.html" class="block py-3 text-white hover:text-gold">Defence &amp; Security</a></li>
+        <li><a href="energy-resources.html" class="block py-3 text-white hover:text-gold">Energy &amp; Resources</a></li>
+        <li><a href="research.html" class="block py-3 text-white hover:text-gold">Research</a></li>
+        <li><a href="our-team.html" class="block py-3 text-white hover:text-gold">Contributors Desk</a></li>
+        <li><a href="about.html" class="block py-3 text-white hover:text-gold">About Us</a></li>
+        <li><a href="contact.html" class="block py-3 text-white hover:text-gold">Contact Us</a></li>
+        <li><a href="subscribe.html" class="block py-3 text-gold">Subscribe</a></li>
+        <li><a href="admin-login.html" class="js-auth-nav-link block py-3 text-neutral-300 hover:text-gold">Admin Login</a></li>
+      </ul>
+    </nav>
+    <p class="text-xs text-neutral-500">Independent geopolitical analysis and reporting</p>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="js-search-overlay" class="hidden fixed inset-0 z-50 bg-obsidian/95 text-white overflow-y-auto" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="tsd-container py-10 max-w-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-neutral-800">
+        <span class="tsd-category">Search Dispatches</span>
+        <button type="button" id="js-search-close" class="w-11 h-11 rounded-full border border-neutral-700 text-white hover:text-gold inline-flex items-center justify-center" aria-label="Close search">&times;</button>
+      </div>
+      <form id="js-search-form" class="mt-6 flex gap-2">
+        <input id="js-search-input" type="search" placeholder="Search headlines, desks, or authors..." class="w-full min-h-[46px] px-4 rounded-md bg-neutral-900 border border-neutral-700 text-white focus:border-gold focus:outline-none">
+        <button type="submit" class="tsd-btn-gold shrink-0">Search</button>
+      </form>
+      <div id="js-search-results" class="mt-4 border border-neutral-800 bg-obsidian rounded-md overflow-hidden"></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- SOLID GOLD BREAKING BANNER (Pages 7 & 15) -->
+    <section aria-label="Breaking news" class="bg-gold text-obsidian">
+      <div class="tsd-container py-2 flex items-center gap-3">
+        <span class="px-2 py-0.5 bg-obsidian text-white text-[10px] font-bold uppercase tracking-[0.12em] rounded-sm shrink-0">Breaking</span>
+        <a id="js-breaking-link" href="article.html?id=art-1" class="text-xs sm:text-sm font-medium text-obsidian hover:underline truncate">
+          The Red Sea Corridor and the Architecture of Maritime Deterrence
+        </a>
+      </div>
+    </section>
+
+    <!-- HERO SECTION (Lead Story Left + Latest Column Right) -->
+    <section class="py-8 md:py-10">
+      <div class="tsd-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+
+        <!-- Lead Story (8 Cols) -->
+        <article class="lg:col-span-8 group">
+          <a href="article.html?id=art-1" class="block">
+            <div class="tsd-img-frame aspect-[16/10] mb-5">
+              <img src="https://picsum.photos/seed/tsd-hero-corridor/1200/750" alt="Lead story maritime shipping lane" width="1200" height="750">
+            </div>
+            <span class="tsd-category mb-2">Geopolitics</span>
+            <h1 class="font-serif font-bold text-[30px] md:text-[44px] leading-[1.1] text-obsidian group-hover:text-gold-dark transition-colors">
+              The Red Sea Corridor and the Architecture of Maritime Deterrence
+            </h1>
+            <p class="mt-3.5 text-[16px] md:text-[18px] leading-[1.6] text-charcoal max-w-2xl">
+              As insurance syndicates reprice commercial transit through contested chokepoints, coastal capitals and naval coalitions are quietly rewriting the rules of convoy escort.
+            </p>
+            <p class="mt-3 text-xs text-slate">By Sana Tareen · 8 min read · 2 Dec 2026</p>
+          </a>
+        </article>
+
+        <!-- Latest Column (4 Cols) -->
+        <aside class="lg:col-span-4" aria-label="Latest analysis">
+          <h2 class="font-serif font-bold text-xl text-obsidian pb-2.5 border-b-2 border-obsidian">Latest</h2>
+          <div class="divide-y divide-hairline">
+            <article class="py-4">
+              <span class="tsd-category mb-1">Economics &amp; Trade</span>
+              <h3 class="font-serif font-bold text-[17px] leading-snug text-obsidian hover:text-gold-dark">
+                <a href="article.html?id=art-2">Why Sovereign Debt Restructuring Needs a Post-Bretton Woods Charter</a>
+              </h3>
+              <p class="mt-1.5 text-xs text-slate">2 hours ago</p>
+            </article>
+            <article class="py-4">
+              <span class="tsd-category mb-1">Defence &amp; Security</span>
+              <h3 class="font-serif font-bold text-[17px] leading-snug text-obsidian hover:text-gold-dark">
+                <a href="article.html?id=art-3">Undersea Cables and the New Grammar of Hybrid Deterrence</a>
+              </h3>
+              <p class="mt-1.5 text-xs text-slate">4 hours ago</p>
+            </article>
+            <article class="py-4">
+              <span class="tsd-category mb-1">Energy &amp; Resources</span>
+              <h3 class="font-serif font-bold text-[17px] leading-snug text-obsidian hover:text-gold-dark">
+                <a href="article.html?id=art-4">A Quiet Realignment in the North Sea Energy Compact</a>
+              </h3>
+              <p class="mt-1.5 text-xs text-slate">Yesterday</p>
+            </article>
+            <article class="py-4">
+              <span class="tsd-category mb-1">Geopolitics</span>
+              <h3 class="font-serif font-bold text-[17px] leading-snug text-obsidian hover:text-gold-dark">
+                <a href="article.html?id=art-5">Backchannel Diplomacy in the Horn of Africa: Limits of Quiet Mediation</a>
+              </h3>
+              <p class="mt-1.5 text-xs text-slate">Yesterday</p>
+            </article>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- EDITOR'S PICKS (3 Columns / Mobile Swipeable Peek like Page 15) -->
+    <section aria-labelledby="heading-picks" class="py-8 md:py-10">
+      <div class="tsd-container">
+        <div class="tsd-section-heading">
+          <h2 id="heading-picks">Editor's Picks</h2>
+          <span class="text-xs text-slate">Chosen by the Founder</span>
+        </div>
+
+        <div class="flex gap-5 overflow-x-auto no-scrollbar snap-x md:grid md:grid-cols-3 md:gap-7">
+          <article class="tsd-card group min-w-[72%] sm:min-w-[46%] md:min-w-0 snap-start">
+            <a href="article.html?id=art-2" class="block">
+              <div class="tsd-img-frame aspect-[16/10] mb-3.5">
+                <img src="https://picsum.photos/seed/tsd-pick-1/640/400" alt="Summit diplomatic chamber" width="640" height="400" loading="lazy">
+              </div>
+              <span class="tsd-category mb-1.5">Geopolitics</span>
+              <h3 class="tsd-card-title">The Silent Architecture of Middle-Power Coalitions</h3>
+              <p class="mt-2 text-xs md:text-sm text-slate leading-relaxed">A short standfirst that explains why this analysis is worth the reader's time.</p>
+            </a>
+          </article>
+
+          <article class="tsd-card group min-w-[72%] sm:min-w-[46%] md:min-w-0 snap-start">
+            <a href="article.html?id=art-3" class="block">
+              <div class="tsd-img-frame aspect-[16/10] mb-3.5">
+                <img src="https://picsum.photos/seed/tsd-pick-2/640/400" alt="Financial district skyline" width="640" height="400" loading="lazy">
+              </div>
+              <span class="tsd-category mb-1.5">Economics &amp; Trade</span>
+              <h3 class="tsd-card-title">Industrial Policy After Globalisation: Who Bears the Cost?</h3>
+              <p class="mt-2 text-xs md:text-sm text-slate leading-relaxed">A short standfirst that explains why this analysis is worth the reader's time.</p>
+            </a>
+          </article>
+
+          <article class="tsd-card group min-w-[72%] sm:min-w-[46%] md:min-w-0 snap-start">
+            <a href="article.html?id=art-4" class="block">
+              <div class="tsd-img-frame aspect-[16/10] mb-3.5">
+                <img src="https://picsum.photos/seed/tsd-pick-3/640/400" alt="Naval radar array at dusk" width="640" height="400" loading="lazy">
+              </div>
+              <span class="tsd-category mb-1.5">Defence &amp; Security</span>
+              <h3 class="tsd-card-title">Arctic Radar Modernisation and Early Warning</h3>
+              <p class="mt-2 text-xs md:text-sm text-slate leading-relaxed">A short standfirst that explains why this analysis is worth the reader's time.</p>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FROM THE DESKS (4-Column Grid) -->
+    <section aria-labelledby="heading-desks" class="py-8 md:py-12">
+      <div class="tsd-container">
+        <div class="tsd-section-heading">
+          <h2 id="heading-desks">From the Desks</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Geopolitics -->
+          <div>
+            <a href="geopolitics.html" class="tsd-category hover:underline block pb-3 border-b border-hairline">Geopolitics &rarr;</a>
+            <div class="divide-y divide-hairline">
+              <a href="article.html?id=art-1" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Black Sea Grain Corridors and Neutral Ports</a>
+              <a href="article.html?id=art-5" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">South Asia’s Shifting Strategic Triangle</a>
+              <a href="article.html?id=art-1" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Sahel Transit Routes and Maghreb Security</a>
+            </div>
+          </div>
+
+          <!-- Economics & Trade -->
+          <div>
+            <a href="economics.html" class="tsd-category hover:underline block pb-3 border-b border-hairline">Economics &amp; Trade &rarr;</a>
+            <div class="divide-y divide-hairline">
+              <a href="article.html?id=art-2" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Rare Earth Supply Chains and Europe</a>
+              <a href="article.html?id=art-2" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Bilateral Currency Swaps as Statecraft</a>
+              <a href="article.html?id=art-2" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Carbon Border Tariffs and Emerging Trade</a>
+            </div>
+          </div>
+
+          <!-- Defence & Security -->
+          <div>
+            <a href="defence-security.html" class="tsd-category hover:underline block pb-3 border-b border-hairline">Defence &amp; Security &rarr;</a>
+            <div class="divide-y divide-hairline">
+              <a href="article.html?id=art-3" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Autonomous Surface Drones in Littoral Seas</a>
+              <a href="article.html?id=art-3" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Commercial Orbital Imagery &amp; Mobilisation</a>
+              <a href="article.html?id=art-6" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Air-Defence Integration on the Eastern Flank</a>
+            </div>
+          </div>
+
+          <!-- Energy & Resources -->
+          <div>
+            <a href="energy-resources.html" class="tsd-category hover:underline block pb-3 border-b border-hairline">Energy &amp; Resources &rarr;</a>
+            <div class="divide-y divide-hairline">
+              <a href="article.html?id=art-4" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">North Sea Offshore Grid Sovereignty</a>
+              <a href="article.html?id=art-4" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">LNG Term Contracts Return to Asian Markets</a>
+              <a href="article.html?id=art-4" class="block py-3.5 font-serif font-bold text-[15px] leading-snug text-obsidian hover:text-gold-dark">Lithium Refining Bottlenecks in 2027</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK BAND: BRIEFINGS & REPORTS -->
+    <section aria-labelledby="heading-briefings" class="bg-obsidian text-white py-12 md:py-16">
+      <div class="tsd-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-8 border-b border-neutral-800">
+          <h2 id="heading-briefings" class="font-serif font-bold text-[26px] md:text-[30px] text-gold">Briefings &amp; Reports</h2>
+          <span class="text-xs text-neutral-400">In-depth reading for subscribers and decision-makers</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a href="research.html" class="block p-6 bg-[#141412] border border-neutral-800 hover:border-gold transition-colors rounded-sm">
+            <span class="inline-block px-2.5 py-0.5 border border-gold text-gold text-[10px] font-bold uppercase tracking-widest mb-4">Briefing</span>
+            <h3 class="font-serif font-bold text-xl leading-snug text-white">Maritime Chokepoints and Insurance Repricing in 2026</h3>
+            <p class="mt-4 text-xs text-neutral-400">6 pages · Dec 2026</p>
+          </a>
+          <a href="research.html" class="block p-6 bg-[#141412] border border-neutral-800 hover:border-gold transition-colors rounded-sm">
+            <span class="inline-block px-2.5 py-0.5 border border-gold text-gold text-[10px] font-bold uppercase tracking-widest mb-4">Report</span>
+            <h3 class="font-serif font-bold text-xl leading-snug text-white">Europe’s Industrial Sovereignty &amp; Mineral Dependencies</h3>
+            <p class="mt-4 text-xs text-neutral-400">24 pages · Nov 2026</p>
+          </a>
+          <a href="research.html" class="block p-6 bg-[#141412] border border-neutral-800 hover:border-gold transition-colors rounded-sm">
+            <span class="inline-block px-2.5 py-0.5 border border-gold text-gold text-[10px] font-bold uppercase tracking-widest mb-4">Briefing</span>
+            <h3 class="font-serif font-bold text-xl leading-snug text-white">Subsea Infrastructure &amp; Atlantic Joint Surveillance</h3>
+            <p class="mt-4 text-xs text-neutral-400">5 pages · Nov 2026</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRIBUTORS DESK STRIP -->
+    <section aria-labelledby="heading-contributors" class="py-12 md:py-14">
+      <div class="tsd-container">
+        <div class="tsd-section-heading">
+          <h2 id="heading-contributors">Contributors Desk</h2>
+          <a href="our-team.html" class="text-xs font-bold text-obsidian hover:text-gold-dark whitespace-nowrap">Meet all contributors &rarr;</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="our-team.html#glodi" class="flex items-center gap-3.5 group">
+            <span class="w-12 h-12 rounded-full bg-obsidian text-gold font-serif font-bold text-base flex items-center justify-center shrink-0">G</span>
+            <div>
+              <p class="font-bold text-sm text-obsidian group-hover:text-gold-dark">Glodi</p>
+              <p class="text-xs text-slate">Founder and Editor-in-Chief</p>
+            </div>
+          </a>
+          <a href="our-team.html#sana-tareen" class="flex items-center gap-3.5 group">
+            <img src="assets/images/team/sana-tareen.jpg" alt="Sana Tareen" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-full object-cover object-[50%_38%] border border-gold/40 shrink-0">
+            <div>
+              <p class="font-bold text-sm text-obsidian group-hover:text-gold-dark">Sana Tareen</p>
+              <p class="text-xs text-slate">Senior Editor &amp; Head of Global Affairs</p>
+            </div>
+          </a>
+          <a href="our-team.html#hayat-nazia" class="flex items-center gap-3.5 group">
+            <img src="assets/images/team/hayat-nazia.jpg" alt="Hayat Nazia" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-full object-cover object-[50%_38%] border border-gold/40 shrink-0">
+            <div>
+              <p class="font-bold text-sm text-obsidian group-hover:text-gold-dark">Hayat Nazia</p>
+              <p class="text-xs text-slate">Head of Diplomacy &amp; Foreign Policy</p>
+            </div>
+          </a>
+          <a href="our-team.html#hafsa-qadri" class="flex items-center gap-3.5 group">
+            <img src="assets/images/team/hafsa-qadri.jpg" alt="Hafsa Qadri" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-full object-cover object-[50%_38%] border border-gold/40 shrink-0">
+            <div>
+              <p class="font-bold text-sm text-obsidian group-hover:text-gold-dark">Hafsa Qadri</p>
+              <p class="text-xs text-slate">Head of Foreign Policy &amp; Diplomacy</p>
+            </div>
+          </a>
+          <a href="our-team.html#sarina-tareen" class="flex items-center gap-3.5 group">
+            <img src="assets/images/team/sarina-tareen.jpg" alt="Sarina Tareen" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-full object-cover object-[50%_38%] border border-gold/40 shrink-0">
+            <div>
+              <p class="font-bold text-sm text-obsidian group-hover:text-gold-dark">Sarina Tareen</p>
+              <p class="text-xs text-slate">Senior Sub-Editor, Geopolitics</p>
+            </div>
+          </a>
+          <a href="our-team.html#waseem-idrees" class="flex items-center gap-3.5 group">
+            <img src="assets/images/team/waseem-idrees.jpg" alt="Muhammad Waseem Idrees" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-full object-cover object-[50%_38%] border border-gold/40 shrink-0">
+            <div>
+              <p class="font-bold text-sm text-obsidian group-hover:text-gold-dark">Muhammad Waseem Idrees</p>
+              <p class="text-xs text-slate">Geopolitical &amp; Security Analyst</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Framed Subscribe Box (Desktop Cream / Mobile Black CTA card look) -->
+        <div class="mt-12 bg-obsidian text-white md:bg-paper md:text-obsidian border border-hairline p-7 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h3 class="font-serif font-bold text-2xl md:text-[26px] md:text-obsidian text-gold">Read the analysis that moves ahead of the headlines</h3>
+            <p class="mt-2 text-sm text-neutral-300 md:text-slate">
+              Choose Intelligence Briefing (£15/month) or Breaking Intelligence (£20/month) and get every briefing in your inbox.
+            </p>
+          </div>
+          <a href="https://substack.com/@glodintoya" target="_blank" rel="noopener noreferrer" class="tsd-btn-gold md:bg-obsidian md:text-white md:border-obsidian shrink-0">
+            Subscribe on Substack
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4-COLUMN BLACK FOOTER -->
+  <footer class="bg-obsidian text-neutral-400 pt-12 pb-8 border-t border-neutral-800">
+    <div class="tsd-container">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-neutral-800">
+        <div class="md:col-span-5">
+          <a href="index.html" class="font-serif font-bold text-xl text-gold">The Strategic Desk</a>
+          <p class="mt-3 text-xs leading-relaxed text-neutral-400 max-w-xs">
+            Independent analysis of the forces shaping the world order: power, markets, security and energy.
+          </p>
+        </div>
+        <div class="md:col-span-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold mb-3">Desks</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="geopolitics.html" class="hover:text-white">Geopolitics</a></li>
+            <li><a href="economics.html" class="hover:text-white">Economics &amp; Trade</a></li>
+            <li><a href="defence-security.html" class="hover:text-white">Defence &amp; Security</a></li>
+            <li><a href="energy-resources.html" class="hover:text-white">Energy &amp; Resources</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold mb-3">Company</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="about.html" class="hover:text-white">About Us</a></li>
+            <li><a href="our-team.html" class="hover:text-white">Contributors Desk</a></li>
+            <li><a href="contact.html" class="hover:text-white">Contact Us</a></li>
+            <li><a href="research.html" class="hover:text-white">Research</a></li>
+            <li><a href="subscribe.html" class="hover:text-white">Subscribe</a></li>
+            <li><a href="admin-login.html" class="js-auth-nav-link hover:text-white">Admin Login</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold mb-3">Follow</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="https://substack.com/@glodintoya" target="_blank" rel="noopener noreferrer" class="hover:text-white">Substack</a></li>
+            <li><a href="https://www.linkedin.com/in/glodi-c-k-7b805a114" target="_blank" rel="noopener noreferrer" class="hover:text-white">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/TheStrategic_desk" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-neutral-500">
+        <p>&copy; 2026 The Strategic Desk. All rights reserved.</p>
+        <p><a href="about.html" class="hover:text-neutral-300">Privacy</a> · <a href="about.html" class="hover:text-neutral-300">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/admin-store.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
